@@ -1,0 +1,1343 @@
+
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analyseur de Conformité — Conseil & Stratégie DZ</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+  if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+</script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        navy: {
+          50: '#eef2ff',
+          100: '#e0e8ff',
+          500: '#3b5bdb',
+          700: '#1e3a8a',
+          800: '#1a3070',
+          900: '#0f1f55',
+          950: '#080f2e',
+        },
+        gold: {
+          300: '#fcd34d',
+          400: '#f8b94a',
+          500: '#c9923b',
+          600: '#a97430',
+        },
+        slate: {
+          400: '#94a3b8',
+          500: '#64748b',
+          600: '#475569',
+          700: '#334155',
+          800: '#1e293b',
+        }
+      },
+      fontFamily: {
+        display: ['"Playfair Display"', 'serif'],
+        body: ['Jost', 'sans-serif'],
+      }
+    }
+  }
+}
+</script>
+<style>
+  :root {
+    --navy: #1e3a8a;
+    --navy-dark: #0f1f55;
+    --navy-deeper: #080f2e;
+    --gold: #c9923b;
+    --gold-light: #f8b94a;
+    --slate: #64748b;
+  }
+
+  * { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: #f8f9fb;
+    color: #1e293b;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  nav {
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    background: rgba(8, 15, 46, 0.92);
+    border-bottom: 1px solid rgba(201, 146, 59, 0.15);
+  }
+
+  .nav-link {
+    font-family: 'Jost', sans-serif;
+    font-weight: 500;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    transition: color 0.3s ease;
+    position: relative;
+    padding-bottom: 2px;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--gold);
+    transition: width 0.3s ease;
+  }
+
+  .nav-link:hover { color: var(--gold-light); }
+  .nav-link:hover::after { width: 100%; }
+
+  .hero-bg {
+    background: linear-gradient(135deg, var(--navy-deeper) 0%, var(--navy) 45%, #1a3a6e 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 70%;
+    height: 140%;
+    background: radial-gradient(ellipse, rgba(201,146,59,0.08) 0%, transparent 70%);
+  }
+
+  .hero-bg::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -5%;
+    width: 50%;
+    height: 80%;
+    background: radial-gradient(ellipse, rgba(30,58,138,0.4) 0%, transparent 70%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,146,59,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,146,59,0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .gold-line {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  }
+
+  .stat-card {
+    border: 1px solid rgba(201,146,59,0.2);
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(10px);
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .stat-card:hover {
+    border-color: rgba(201,146,59,0.5);
+    background: rgba(255,255,255,0.07);
+  }
+
+  .service-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.4s ease, transform 0.4s ease, border-color 0.4s ease;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 0;
+    background: linear-gradient(180deg, var(--gold), var(--gold-light));
+    transition: height 0.4s ease;
+  }
+
+  .service-card:hover {
+    box-shadow: 0 20px 60px rgba(30,58,138,0.1), 0 4px 20px rgba(30,58,138,0.06);
+    transform: translateY(-4px);
+    border-color: rgba(201,146,59,0.3);
+  }
+
+  .service-card:hover::before { height: 100%; }
+
+  .service-icon {
+    width: 52px;
+    height: 52px;
+    background: linear-gradient(135deg, rgba(30,58,138,0.08), rgba(30,58,138,0.12));
+    border: 1px solid rgba(30,58,138,0.15);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s, border-color 0.3s;
+  }
+
+  .service-card:hover .service-icon {
+    background: linear-gradient(135deg, rgba(201,146,59,0.12), rgba(201,146,59,0.2));
+    border-color: rgba(201,146,59,0.35);
+  }
+
+  .why-section {
+    background: linear-gradient(160deg, var(--navy-deeper) 0%, var(--navy-dark) 60%, #1a3a6e 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .why-section::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 40%;
+    height: 100%;
+    background: radial-gradient(ellipse at right center, rgba(201,146,59,0.07), transparent 70%);
+  }
+
+  .pillar-item {
+    border-bottom: 1px solid rgba(201,146,59,0.12);
+    padding-bottom: 1.75rem;
+    margin-bottom: 1.75rem;
+    transition: border-color 0.3s;
+  }
+  .pillar-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .pillar-item:hover { border-color: rgba(201,146,59,0.35); }
+
+  .contact-section { background: #f1f4f9; }
+
+  .input-field {
+    width: 100%;
+    border: 1px solid #cbd5e1;
+    border-radius: 2px;
+    padding: 0.85rem 1rem;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.9rem;
+    color: #1e293b;
+    background: #fff;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    outline: none;
+  }
+
+  .input-field:focus {
+    border-color: var(--navy);
+    box-shadow: 0 0 0 3px rgba(30,58,138,0.08);
+  }
+
+  .input-field::placeholder { color: #94a3b8; }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+    color: #fff;
+    font-family: 'Jost', sans-serif;
+    font-weight: 500;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.9rem 2.5rem;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.3s, transform 0.2s;
+  }
+
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 8px 25px rgba(30,58,138,0.35);
+    transform: translateY(-1px);
+  }
+  .btn-primary:hover::after { transform: scaleX(1); }
+
+  /* Bouton "En savoir plus" dans les cards */
+  .btn-detail {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Jost', sans-serif;
+    font-weight: 500;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--navy);
+    border: 1px solid rgba(30,58,138,0.25);
+    border-radius: 2px;
+    padding: 0.6rem 1.2rem;
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    margin-top: 1.25rem;
+  }
+  .btn-detail:hover {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+  .btn-detail:hover .btn-detail-arrow { color: var(--gold-light); }
+
+  footer {
+    background: var(--navy-deeper);
+    border-top: 1px solid rgba(201,146,59,0.15);
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .animate-fade-up { animation: fadeInUp 0.8s ease forwards; }
+  .animate-fade { animation: fadeIn 1.2s ease forwards; }
+  .delay-1 { animation-delay: 0.15s; opacity: 0; }
+  .delay-2 { animation-delay: 0.3s; opacity: 0; }
+  .delay-3 { animation-delay: 0.45s; opacity: 0; }
+  .delay-4 { animation-delay: 0.6s; opacity: 0; }
+
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: 1.25rem;
+    letter-spacing: 0.02em;
+    color: #fff;
+  }
+
+  .logo-sub {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 0.65rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: -2px;
+  }
+
+  .section-tag {
+    font-family: 'Jost', sans-serif;
+    font-weight: 500;
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .section-tag::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .heading-serif {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    line-height: 1.15;
+  }
+
+  #mobile-menu { display: none; }
+  #mobile-menu.open { display: block; }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  select.input-field { appearance: none; cursor: pointer; }
+
+  /* ==============================
+     PAGES DE DÉTAIL (overlay)
+  ============================== */
+  .detail-page {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: #f8f9fb;
+    overflow-y: auto;
+    animation: slideInDetail 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  }
+  .detail-page.active { display: block; }
+
+  @keyframes slideInDetail {
+    from { opacity: 0; transform: translateX(40px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  .detail-hero {
+    background: linear-gradient(135deg, var(--navy-deeper) 0%, var(--navy) 55%, #1a3a6e 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 7rem 0 4rem;
+  }
+  .detail-hero .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,146,59,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,146,59,0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .detail-hero::before {
+    content: '';
+    position: absolute;
+    top: -20%; right: -10%;
+    width: 60%; height: 140%;
+    background: radial-gradient(ellipse, rgba(201,146,59,0.07) 0%, transparent 70%);
+  }
+
+  .btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Jost', sans-serif;
+    font-weight: 500;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.65);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 2px;
+    padding: 0.55rem 1.1rem;
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 2rem;
+  }
+  .btn-back:hover {
+    color: var(--gold-light);
+    border-color: rgba(201,146,59,0.5);
+  }
+
+  .detail-feature-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 2px;
+    padding: 1.75rem;
+    position: relative;
+    transition: box-shadow 0.3s, border-color 0.3s, transform 0.3s;
+  }
+  .detail-feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 0;
+    background: linear-gradient(180deg, var(--gold), var(--gold-light));
+    transition: height 0.4s ease;
+  }
+  .detail-feature-card:hover {
+    box-shadow: 0 12px 40px rgba(30,58,138,0.09);
+    border-color: rgba(201,146,59,0.3);
+    transform: translateY(-3px);
+  }
+  .detail-feature-card:hover::before { height: 100%; }
+
+  .detail-step {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    padding-bottom: 2rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid rgba(201,146,59,0.12);
+  }
+  .detail-step:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .step-number {
+    flex-shrink: 0;
+    width: 40px; height: 40px;
+    border-radius: 2px;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--gold-light);
+  }
+
+  .detail-cta {
+    background: linear-gradient(135deg, var(--navy-deeper) 0%, var(--navy) 100%);
+    position: relative; overflow: hidden;
+    padding: 4rem 0;
+  }
+  .detail-cta::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 40%; height: 100%;
+    background: radial-gradient(ellipse at right, rgba(201,146,59,0.09), transparent 70%);
+  }
+
+
+  .hero-inst-link {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    padding: 0.45rem 0.6rem;
+    border-radius: 2px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .hero-inst-link:hover {
+    background: rgba(201,146,59,0.1);
+    color: var(--gold-light);
+  }
+
+  /* FAQ Accordion */
+  .faq-item { border-bottom: 1px solid rgba(201,146,59,0.15); }
+  .faq-question {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 0;
+    font-family: 'Jost', sans-serif;
+    font-weight: 500;
+    font-size: 0.92rem;
+    color: var(--navy);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    gap: 1rem;
+    transition: color 0.2s;
+  }
+  .faq-question:hover { color: var(--gold); }
+  .faq-icon {
+    flex-shrink: 0;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,146,59,0.4);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.3s, background 0.3s;
+    color: var(--gold);
+    font-size: 0.65rem;
+  }
+  .faq-item.open .faq-icon { transform: rotate(45deg); background: rgba(201,146,59,0.15); }
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s;
+  }
+  .faq-item.open .faq-answer { max-height: 600px; padding-bottom: 1.2rem; }
+  .faq-answer-inner {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.88rem;
+    color: #475569;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+  .faq-answer-inner ul { margin-top: 0.6rem; padding-left: 1.2rem; list-style: disc; }
+  .faq-answer-inner ol { margin-top: 0.6rem; padding-left: 1.2rem; }
+  .faq-answer-inner li { margin-bottom: 0.3rem; }
+
+  /* Études Sectorielles page */
+  .etudes-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 2px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.3s, border-color 0.3s, transform 0.3s;
+  }
+  .etudes-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 0;
+    background: linear-gradient(180deg, var(--gold), var(--gold-light));
+    transition: height 0.4s ease;
+  }
+  .etudes-card:hover { box-shadow: 0 12px 40px rgba(30,58,138,0.09); border-color: rgba(201,146,59,0.3); transform: translateY(-3px); }
+  .etudes-card:hover::before { height: 100%; }
+
+  @media (max-width: 768px) {
+    #accueil .grid.lg\\:grid-cols-2 { grid-template-columns: 1fr; }
+    #accueil .grid.lg\\:grid-cols-2 > div:last-child { margin-top: 1.5rem; }
+    .hero-inst-link span { font-size: 0.78rem !important; }
+  }
+
+    .logo-text { font-size: 1rem; }
+    .logo-sub { font-size: 0.58rem; letter-spacing: 0.18em; }
+
+    #accueil { padding-top: 88px; padding-bottom: 3.5rem; }
+    #accueil .max-w-3xl { max-width: 100%; }
+    #accueil h1 { font-size: clamp(2.1rem, 9vw, 3.2rem) !important; line-height: 1.08 !important; }
+    #accueil p { font-size: 0.98rem !important; max-width: 100% !important; }
+    #accueil .stat-card { padding: 1rem; }
+    #accueil .stat-card .heading-serif { font-size: 1.6rem !important; }
+    #accueil .stat-card:last-child .heading-serif { font-size: 1.2rem !important; }
+    #accueil .stat-card .text-white\/50 { line-height: 1.35; }
+
+    section#services, section#about, section#contact, section#loi-finance { padding-top: 4rem; padding-bottom: 4rem; }
+    section#services .max-w-2xl, section#about .reveal, section#contact .reveal { margin-bottom: 2rem; }
+
+    .service-card, .detail-feature-card { padding: 1.25rem !important; }
+    .service-card h3 { font-size: 1.2rem !important; }
+    .service-card p { font-size: 0.9rem !important; }
+    .btn-detail { width: 100%; justify-content: center; }
+
+    .why-section { padding-top: 4rem; padding-bottom: 4rem; }
+    .why-section .heading-serif { font-size: clamp(1.9rem, 8vw, 2.7rem) !important; }
+
+    .contact-section { padding-top: 4rem; padding-bottom: 4rem; }
+    .contact-section .max-w-7xl > .grid { gap: 2.5rem; }
+
+    .detail-page .detail-hero { padding: 5.5rem 0 3rem; }
+    .detail-page .max-w-7xl { padding-left: 1rem; padding-right: 1rem; }
+    .detail-page h1, .detail-page h2, .detail-page h3 { line-height: 1.15; }
+    .detail-page .btn-back { margin-bottom: 1.25rem; }
+    .detail-page table { font-size: 0.78rem; }
+    .detail-page .overflow-x-auto { -webkit-overflow-scrolling: touch; }
+
+    footer .grid.md\:grid-cols-3 { gap: 1.5rem; }
+  }
+
+  @media (max-width: 640px) {
+    .btn-primary, .btn-detail { width: 100%; justify-content: center; }
+    .section-tag { font-size: 0.62rem; letter-spacing: 0.18em; }
+    .heading-serif { line-height: 1.08; }
+    .pillar-item { padding-bottom: 1.25rem; margin-bottom: 1.25rem; }
+    .input-field { padding: 0.8rem 0.9rem; }
+    .contact-section h2, .why-section h2 { font-size: clamp(1.8rem, 8vw, 2.4rem) !important; }
+    .hero-bg .absolute.bottom-8 { bottom: 1rem; }
+  }
+
+
+  @keyframes cf-spin { to { transform:rotate(360deg); } }
+
+
+  /* ── PATCH DESIGN index.html ── */
+  :root {
+    --navy: #0F172A !important;
+    --navy-dark: #0A0E1A !important;
+    --navy-deeper: #020617 !important;
+    --gold: #CA8A04 !important;
+    --gold-light: #EAB308 !important;
+  }
+  body { background: #F8FAFC !important; color: #020617 !important; }
+
+  /* Hero dark */
+  .detail-hero, .hero-bg, [class*="detail-hero"] {
+    background: linear-gradient(145deg, #020617 0%, #0F172A 50%, #0D1F3C 100%) !important;
+  }
+
+  /* Cards blanches */
+  .service-card, .detail-feature-card, .etudes-card, .bg-white {
+    background: #fff !important;
+    border-color: rgba(2,6,23,.09) !important;
+    border-radius: 12px !important;
+  }
+  .service-card::before, .detail-feature-card::before, .etudes-card::before {
+    background: linear-gradient(180deg, #CA8A04, #EAB308) !important;
+  }
+  .service-card:hover, .detail-feature-card:hover, .etudes-card:hover {
+    border-color: rgba(202,138,4,.28) !important;
+    box-shadow: 0 20px 60px rgba(2,6,23,.14) !important;
+  }
+
+  /* Titres serif */
+  .heading-serif, h1, h2, h3, h4,
+  [class*="font-display"], [class*="Cormorant"], [class*="Playfair"] {
+    font-family: 'Playfair Display', serif !important;
+  }
+
+  /* Bouton primaire */
+  .btn-primary, [class*="btn-primary"] {
+    background: #CA8A04 !important;
+    color: #0A0E1A !important;
+    border-radius: 8px !important;
+    border: none !important;
+  }
+  .btn-primary:hover { background: #EAB308 !important; box-shadow: 0 8px 28px rgba(202,138,4,.4) !important; }
+
+  /* Bouton secondary */
+  .btn-detail, .btn-back {
+    border-color: rgba(15,23,42,.18) !important;
+    border-radius: 8px !important;
+    color: #0F172A !important;
+  }
+  .btn-detail:hover, .btn-back:hover {
+    background: #0F172A !important;
+    color: #fff !important;
+    border-color: #0F172A !important;
+  }
+
+  /* Gold accents */
+  .text-\[\#c9923b\], .text-\[\#f8b94a\], [style*="color:var(--gold"] { color: #CA8A04 !important; }
+  .bg-\[\#c9923b\], .bg-\[\#0f1f55\] { background: #CA8A04 !important; }
+  .border-\[\#c9923b\] { border-color: rgba(202,138,4,.28) !important; }
+
+  /* Section tags */
+  .section-tag { color: #CA8A04 !important; }
+  .section-tag::before { background: #CA8A04 !important; }
+
+  /* Gold line */
+  .gold-line { background: linear-gradient(90deg, #CA8A04, #EAB308) !important; }
+
+  /* Tables */
+  th { color: #0F172A !important; background: #F8FAFC !important; }
+  thead tr { border-color: rgba(2,6,23,.09) !important; }
+
+  /* Tabs (conformite/dividendes) */
+  .tab-btn.active {
+    background: #CA8A04 !important;
+    color: #0A0E1A !important;
+    border-color: #CA8A04 !important;
+  }
+
+  /* Why/pillar section */
+  .why-section, .process-section, #process {
+    background: linear-gradient(160deg, #020617 0%, #0F172A 60%, #0D1F3C 100%) !important;
+  }
+
+  /* Step numbers */
+  .step-number {
+    background: linear-gradient(135deg, #0F172A, #1E293B) !important;
+    color: #EAB308 !important;
+    border-radius: 8px !important;
+  }
+
+  /* Input fields */
+  .input-field {
+    border-color: rgba(2,6,23,.12) !important;
+    border-radius: 8px !important;
+  }
+  .input-field:focus {
+    border-color: #0F172A !important;
+    box-shadow: 0 0 0 3px rgba(15,23,42,.08) !important;
+  }
+
+  /* CTA dark blocks */
+  .detail-cta, .bg-\[\#0f1f55\], .bg-\[\#080f2e\] {
+    background: linear-gradient(145deg, #020617, #0F172A) !important;
+  }
+
+  /* Pillar icons */
+  .pillar-item > div:first-child,
+  [style*="background:rgba(201,146,59"] {
+    background: rgba(202,138,4,.12) !important;
+    border-color: rgba(202,138,4,.25) !important;
+    border-radius: 10px !important;
+  }
+
+  /* FAQ */
+  .faq-question:hover { color: #CA8A04 !important; }
+  .faq-icon { border-color: rgba(202,138,4,.35) !important; color: #CA8A04 !important; }
+  .faq-item.open .faq-icon { background: rgba(202,138,4,.12) !important; }
+
+  /* Contact section bg */
+  .contact-section { background: #F8FAFC !important; }
+
+  /* Footer */
+  footer { background: #0A0E1A !important; border-top-color: rgba(202,138,4,.12) !important; }
+
+  /* WhatsApp */
+  .fixed.bottom-6.right-6 { box-shadow: 0 8px 28px rgba(37,211,102,.38) !important; }
+
+</style>
+<nav class="fixed top-0 left-0 right-0 z-50" id="mainNav" style="backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);background:rgba(10,14,26,.92);border-bottom:1px solid rgba(202,138,4,.15);transition:background .3s;">
+  <div style="max-width:1280px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:66px;">
+    <a href="index.html" style="text-decoration:none;display:flex;flex-direction:column;line-height:1.15;">
+      <span style="font-family:'Playfair Display',serif;font-weight:600;font-size:1.2rem;color:#fff;letter-spacing:.02em;">Conseil &amp; Stratégie <span style="color:#CA8A04;">DZ</span></span>
+      <small style="font-family:'Jost',sans-serif;font-weight:300;font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:#CA8A04;">Cabinet de Conseil</small>
+    </a>
+    <div class="hidden md:flex items-center gap-7" id="navLinks">
+      <a href="index.html" class="nav-link">Accueil</a>
+      <a href="index.html#services" class="nav-link">Services</a>
+      <a href="loi-finance.html" class="nav-link" id="nl-lf">Loi de Finance</a>
+      <a href="etudes-sectorielles.html" class="nav-link" id="nl-es">Études</a>
+      <a href="conformite.html" class="nav-link" id="nl-cf">Conformité</a>
+      <a href="politique-dividendes-cessions.html" class="nav-link" id="nl-pd">Dividendes &amp; Cessions</a>
+      <a href="index.html#about" class="nav-link">À Propos</a>
+      <a href="index.html#contact" class="nav-link">Contact</a>
+      <a href="index.html#contact" style="background:#CA8A04;color:#0A0E1A;font-family:'Jost',sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;padding:.6rem 1.4rem;border-radius:8px;text-decoration:none;display:inline-flex;align-items:center;">Demande de devis</a>
+    </div>
+    <button onclick="var m=document.getElementById('mobileNav');m.style.display=m.style.display==='flex'?'none':'flex';" class="md:hidden" style="background:none;border:none;color:#fff;font-size:1.2rem;cursor:pointer;padding:.5rem;"><i class="fa fa-bars"></i></button>
+  </div>
+  <div id="mobileNav" style="display:none;flex-direction:column;gap:1.25rem;background:rgba(10,14,26,.98);border-top:1px solid rgba(202,138,4,.12);padding:1.5rem;">
+    <a href="index.html" class="nav-link">Accueil</a>
+    <a href="index.html#services" class="nav-link">Services</a>
+    <a href="loi-finance.html" class="nav-link" id="ml-lf">Loi de Finance</a>
+    <a href="etudes-sectorielles.html" class="nav-link" id="ml-es">Études</a>
+    <a href="conformite.html" class="nav-link" id="ml-cf">Conformité</a>
+    <a href="politique-dividendes-cessions.html" class="nav-link" id="ml-pd">Dividendes &amp; Cessions</a>
+    <a href="index.html#about" class="nav-link">À Propos</a>
+    <a href="index.html#contact" class="nav-link">Contact</a>
+    <a href="index.html#contact" style="background:#CA8A04;color:#0A0E1A;font-family:'Jost',sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;padding:.8rem 1.4rem;border-radius:8px;text-decoration:none;text-align:center;">Demande de devis</a>
+  </div>
+</nav>
+<script>
+// Highlight lien actif
+(function(){
+  var map = {
+    "loi-finance.html": ["nl-lf","ml-lf"],
+    "etudes-sectorielles.html": ["nl-es","ml-es"],
+    "conformite.html": ["nl-cf","ml-cf"],
+    "politique-dividendes-cessions.html": ["nl-pd","ml-pd"]
+  };
+  var page = location.pathname.split("/").pop();
+  var ids = map[page] || [];
+  ids.forEach(function(id){ var el=document.getElementById(id); if(el) el.style.color="#EAB308"; });
+})();
+</script>
+<div style="padding-top:68px;">
+<div class="detail-hero">
+    <div class="hero-grid"></div>
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 relative z-10">
+      <button class="btn-back" onclick="window.location='index.html'"><i class="fa fa-arrow-left"></i> Retour</button>
+      <div class="max-w-3xl">
+        <div class="flex items-center gap-3 mb-5">
+          <span style="width:40px;height:1px;background:var(--gold);display:inline-block;"></span>
+          <span style="font-family:'Jost',sans-serif;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.2em;color:var(--gold);font-weight:500;">Service — Conformité</span>
+        </div>
+        <h1 style="font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.5rem);color:#fff;line-height:1.15;margin-bottom:1.25rem;">
+          Analyseur de Conformité<br><em style="color:var(--gold-light);font-style:italic;">Factures &amp; Marchés Publics</em>
+        </h1>
+        <p style="font-family:'Jost',sans-serif;color:rgba(255,255,255,0.6);font-weight:300;font-size:1rem;line-height:1.7;max-width:580px;">
+          Déposez votre facture et obtenez en quelques secondes un rapport de conformité complet selon la <strong style="color:rgba(255,255,255,0.85);">norme RUU 800</strong> et la <strong style="color:rgba(255,255,255,0.85);">réglementation algérienne</strong>.
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-16">
+    <div class="grid lg:grid-cols-5 gap-10">
+      <div class="lg:col-span-2">
+        <div style="background:#fff;border:1px solid #e2e8f0;border-radius:2px;padding:2rem;position:sticky;top:90px;">
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--navy);margin-bottom:1.5rem;font-weight:600;">Déposez votre facture</h3>
+          <div id="cf-drop" onclick="document.getElementById('cf-file').click()"
+            style="border:2px dashed rgba(30,58,138,0.2);border-radius:2px;padding:2rem 1rem;text-align:center;cursor:pointer;background:#fafbfd;margin-bottom:1.25rem;transition:border-color 0.3s;"
+            ondragover="event.preventDefault();this.style.borderColor='var(--gold)'"
+            ondragleave="this.style.borderColor='rgba(30,58,138,0.2)'"
+            ondrop="cfDrop(event)">
+            <input type="file" id="cf-file" accept=".pdf,.jpg,.jpeg,.png" style="display:none;" onchange="cfSelect(this.files[0])">
+            <div id="cf-ph">
+              <i class="fa fa-cloud-upload-alt" style="font-size:2rem;color:var(--navy);margin-bottom:0.75rem;display:block;"></i>
+              <p style="font-family:'Jost',sans-serif;font-size:0.85rem;color:#64748b;margin:0 0 0.25rem;">Glissez votre facture ici</p>
+              <p style="font-family:'Jost',sans-serif;font-size:0.72rem;color:#94a3b8;margin:0;">PDF (multi-pages), JPG, PNG — max 30 Mo</p>
+            </div>
+            <div id="cf-fp" style="display:none;">
+              <i class="fa fa-file-check" style="font-size:1.75rem;color:#059669;margin-bottom:0.6rem;display:block;"></i>
+              <p style="font-family:'Jost',sans-serif;font-size:0.85rem;color:#1e293b;font-weight:500;margin:0 0 0.15rem;word-break:break-all;" id="cf-fname"></p>
+              <p style="font-family:'Jost',sans-serif;font-size:0.72rem;color:#94a3b8;margin:0 0 0.5rem;" id="cf-fsize"></p>
+              <button onclick="event.stopPropagation();cfReset()" style="font-family:'Jost',sans-serif;font-size:0.72rem;color:#dc2626;background:none;border:none;cursor:pointer;text-decoration:underline;">Changer</button>
+            </div>
+          </div>
+          <div style="margin-bottom:1rem;">
+            <label style="font-family:'Jost',sans-serif;font-size:0.72rem;font-weight:500;text-transform:uppercase;letter-spacing:0.1em;color:#64748b;display:block;margin-bottom:0.4rem;">Référence marché <span style="font-weight:300;text-transform:none;">(optionnel)</span></label>
+            <input type="text" id="cf-ref" class="input-field" placeholder="Ex: DTP-BLIDA-2025-024">
+          </div>
+          <div style="margin-bottom:1.5rem;">
+            <label style="font-family:'Jost',sans-serif;font-size:0.72rem;font-weight:500;text-transform:uppercase;letter-spacing:0.1em;color:#64748b;display:block;margin-bottom:0.4rem;">Périmètre</label>
+            <select id="cf-type" class="input-field" style="appearance:none;cursor:pointer;">
+              <option value="complet">Analyse complète (RUU 800 + Algérie)</option>
+              <option value="ruu">RUU 800 uniquement</option>
+              <option value="algerie">Réglementation algérienne</option>
+            </select>
+          </div>
+          <button onclick="cfLancer()" id="cf-btn" class="btn-primary w-full" style="display:flex;align-items:center;justify-content:center;gap:0.6rem;width:100%;">
+            <i class="fa fa-magnifying-glass-chart"></i> Analyser la facture
+          </button>
+          <div style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid #f1f5f9;">
+            <div style="font-family:'Jost',sans-serif;font-size:0.65rem;font-weight:500;text-transform:uppercase;letter-spacing:0.15em;color:var(--gold);margin-bottom:0.75rem;">Référentiels vérifiés</div>
+            <div style="display:flex;flex-direction:column;gap:0.4rem;">
+              <div style="font-family:'Jost',sans-serif;font-size:0.78rem;color:#64748b;display:flex;gap:0.45rem;align-items:flex-start;"><i class="fa fa-circle-dot" style="color:var(--gold);font-size:0.42rem;margin-top:5px;flex-shrink:0;"></i>RUU 800 / CCI Paris</div>
+              <div style="font-family:'Jost',sans-serif;font-size:0.78rem;color:#64748b;display:flex;gap:0.45rem;align-items:flex-start;"><i class="fa fa-circle-dot" style="color:var(--gold);font-size:0.42rem;margin-top:5px;flex-shrink:0;"></i>Décret 15-247 (Marchés publics)</div>
+              <div style="font-family:'Jost',sans-serif;font-size:0.78rem;color:#64748b;display:flex;gap:0.45rem;align-items:flex-start;"><i class="fa fa-circle-dot" style="color:var(--gold);font-size:0.42rem;margin-top:5px;flex-shrink:0;"></i>Code impôts Art. 76 (NIF / TVA)</div>
+              <div style="font-family:'Jost',sans-serif;font-size:0.78rem;color:#64748b;display:flex;gap:0.45rem;align-items:flex-start;"><i class="fa fa-circle-dot" style="color:var(--gold);font-size:0.42rem;margin-top:5px;flex-shrink:0;"></i>Code du timbre Art. 208 (50 DA)</div>
+              <div style="font-family:'Jost',sans-serif;font-size:0.78rem;color:#64748b;display:flex;gap:0.45rem;align-items:flex-start;"><i class="fa fa-circle-dot" style="color:var(--gold);font-size:0.42rem;margin-top:5px;flex-shrink:0;"></i>Loi 04-08 (Registre de commerce)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="lg:col-span-3">
+        <div id="cf-initial" style="background:#fff;border:1px solid #e2e8f0;border-radius:2px;padding:4rem 2rem;text-align:center;">
+          <div style="width:80px;height:80px;border-radius:50%;background:rgba(30,58,138,0.06);border:1px solid rgba(30,58,138,0.12);display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;">
+            <i class="fa fa-file-invoice" style="font-size:1.9rem;color:var(--navy);"></i>
+          </div>
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.85rem;color:var(--navy-dark);margin-bottom:0.75rem;font-weight:600;">En attente d'analyse</h3>
+          <p style="font-family:'Jost',sans-serif;color:#64748b;font-size:0.9rem;font-weight:300;max-width:380px;margin:0 auto;line-height:1.8;">Sélectionnez votre facture à gauche et cliquez sur <strong>Analyser</strong>.</p>
+        </div>
+        <div id="cf-loader" style="display:none;background:#fff;border:1px solid #e2e8f0;border-radius:2px;padding:4rem 2rem;text-align:center;">
+          <div style="width:56px;height:56px;border:3px solid rgba(201,146,59,0.15);border-top-color:var(--gold);border-radius:50%;animation:cf-spin 0.85s linear infinite;margin:0 auto 1.5rem;"></div>
+          <p style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--navy-dark);margin-bottom:0.4rem;" id="cf-loader-txt">Réception du document…</p>
+          <p style="font-family:'Jost',sans-serif;font-size:0.8rem;color:#94a3b8;font-weight:300;margin:0;">Nous analysons votre facture</p>
+        </div>
+        <div id="cf-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// CONFORMITÉ IA
+// Collez votre clé ici : var CF_KEY = "NEy9lUjJyEfcyzSHi8tOkBSj3j8MC9xp";
+// ============================================================
+var CF_KEY = "NEy9lUjJyEfcyzSHi8tOkBSj3j8MC9xp";
+var CF_MODEL = "pixtral-12b-2409";
+var cfFichier = null;
+
+function cfSelect(f) {
+  if (!f) return;
+  if (f.size > 31457280) { cfToast("Fichier trop volumineux (max 30 Mo)."); return; }
+  if (!["application/pdf","image/jpeg","image/png","image/jpg"].includes(f.type)) { cfToast("PDF, JPG ou PNG uniquement."); return; }
+  cfFichier = f;
+  document.getElementById("cf-ph").style.display = "none";
+  document.getElementById("cf-fp").style.display = "block";
+  document.getElementById("cf-fname").textContent = f.name;
+  document.getElementById("cf-fsize").textContent = (f.size / 1048576).toFixed(2) + " Mo";
+  document.getElementById("cf-drop").style.borderColor = "rgba(5,150,105,0.5)";
+}
+function cfDrop(e) {
+  e.preventDefault();
+  document.getElementById("cf-drop").style.borderColor = "rgba(30,58,138,0.2)";
+  cfSelect(e.dataTransfer.files[0]);
+}
+function cfReset() {
+  cfFichier = null;
+  document.getElementById("cf-file").value = "";
+  document.getElementById("cf-ph").style.display = "block";
+  document.getElementById("cf-fp").style.display = "none";
+  document.getElementById("cf-drop").style.borderColor = "rgba(30,58,138,0.2)";
+}
+function cfB64(f) {
+  return new Promise(function(res, rej) {
+    var r = new FileReader();
+    r.onload = function() { res(r.result.split(",")[1]); };
+    r.onerror = rej;
+    r.readAsDataURL(f);
+  });
+}
+
+async function cfLancer() {
+  if (!cfFichier) { cfToast("Veuillez sélectionner une facture."); return; }
+  var cle = CF_KEY || localStorage.getItem("csdz_k") || "";
+  if (!cle) { cfToast("Clé API non configurée."); return; }
+
+  document.getElementById("cf-initial").style.display = "none";
+  document.getElementById("cf-result").innerHTML = "";
+  document.getElementById("cf-loader").style.display = "block";
+  document.getElementById("cf-btn").disabled = true;
+
+  var msgs = ["Réception du document…","Conversion et extraction…","Vérification des normes RUU 800…","Contrôle réglementation algérienne…","Génération du rapport de conformité…"];
+  var mi = 0;
+  var timer = setInterval(function() { mi++; if (mi < msgs.length) document.getElementById("cf-loader-txt").textContent = msgs[mi]; }, 2200);
+
+  try {
+    var type = document.getElementById("cf-type").value;
+    var ref  = document.getElementById("cf-ref").value.trim();
+    var b64  = await cfB64(cfFichier);
+    var mt   = cfFichier.type;
+    var peri = type === "ruu" ? "RUU 800 uniquement" : type === "algerie" ? "Réglementation algérienne uniquement" : "RUU 800 ET réglementation algérienne";
+
+    var prompt = "Tu es un agent de contrôle Trade Finance spécialisé dans les opérations d'import/export en Algérie.\n"
+      + "Tu analyses des factures commerciales (proforma ou définitives) destinées à la domiciliation bancaire.\n"
+      + "PÉRIMÈTRE : " + peri + "\n"
+      + (ref ? "RÉFÉRENCE : " + ref + "\n" : "")
+      + "\n"
+      + "[CHECKLIST 1 — IDENTITÉ DES PARTIES]\n"
+      + "- Raison sociale complète + adresse complète du fournisseur étranger\n"
+      + "- Raison sociale complète + adresse complète de l'importateur algérien (NE PAS confondre adresse et nom client)\n"
+      + "- NIF de l'importateur algérien (15 chiffres) — Art. 76 CGI\n"
+      + "- RC (Registre de Commerce) de l'importateur algérien — OPTIONNEL, ne pas signaler comme anomalie si absent\n"
+      + "\n"
+      + "[CHECKLIST 2 — MARCHANDISES & ORIGINE]\n"
+      + "- Description technique précise et claire des marchandises\n"
+      + "- Pays d'origine (où la marchandise a été FABRIQUÉE) — obligatoire\n"
+      + "- Pays de provenance (d'où elle est expédiée) si différent\n"
+      + "- Code SH / Position tarifaire douanière\n"
+      + "- Quantité précise avec unité de mesure\n"
+      + "- Poids brut et poids net\n"
+      + "- Prix unitaire et montant total\n"
+      + "\n"
+      + "[CHECKLIST 3 — INCOTERM]\n"
+      + "- Incoterm ICC 2020 mentionné (FOB, CFR, CIF, EXW, DAP, DDP...)\n"
+      + "- Port/lieu de livraison précisé\n"
+      + "- Si CFR, CIF, CPT, CIP : séparation obligatoire montant marchandise / fret / assurance\n"
+      + "\n"
+      + "[CHECKLIST 4 — DEVISE & MODE DE PAIEMENT]\n"
+      + "- Devise clairement indiquée (USD, EUR, CNY...)\n"
+      + "- Mode de paiement mentionné — reconnaître TOUTES ces formes :\n"
+      + "  * Lettre de Crédit / LC / Letter of Credit / L/C / Documentary Credit\n"
+      + "  * Against documents / Against document / L/C against document\n"
+      + "  * At sight / À vue / Vue / Sight\n"
+      + "  * À échéance / Deferred / Usance / D/A + durée exacte (ex: D/A 90 days, 60 days from B/L)\n"
+      + "  * Remise documentaire / Documentary Collection / D/P / D/A\n"
+      + "  * Transfert libre / Free transfer / Bank transfer / Wire transfer / TT\n"
+      + "- IMPORTANT : si mode de paiement à échéance, la durée exacte doit être précisée\n"
+      + "- IMPORTANT : 'at sight' ou 'à vue' sans durée = paiement immédiat = VALIDE\n"
+      + "\n"
+      + "[CHECKLIST 5 — FORMALISME BANCAIRE]\n"
+      + "- Date d'émission de la facture\n"
+      + "- Numéro de facture\n"
+      + "- Durée de validité (si proforma)\n"
+      + "- Cachet et signature du fournisseur — reconnaître : Stamp / Seal / Chop / Cachet / Signature / Signed by / Authorized by\n"
+      + "- Coordonnées bancaires du fournisseur — reconnaître : RIB / IBAN / Account Number / Beneficiary A/C / Bank Account / Account No\n"
+      + "\n"
+      + "[RÈGLES D'EXCLUSION — NE PAS VÉRIFIER]\n"
+      + "- TVA : ne pas vérifier sur les factures import/export\n"
+      + "- Timbre fiscal : ne pas vérifier sur les factures import/export\n"
+      + "\n"
+      + "[RÈGLE SERVICES FACTURÉS]\n"
+      + "- Si la facture contient des SERVICES (conseil, formation, assistance technique, étude, prestation intellectuelle...)\n"
+      + "  → Signaler en RED FLAG : une autorisation préalable de la Banque d'Algérie est requise pour le transfert (Règlement BA 07-01)\n"
+      + "- Si la facture contient UNIQUEMENT des marchandises physiques : cette règle ne s'applique pas\n"
+      + "\n"
+      + "[RÈGLE TERMINOLOGIE INTERNATIONALE]\n"
+      + "Ne rejette JAMAIS un élément présent sous une appellation internationale différente.\n"
+      + "Le champ 'client' doit contenir UNIQUEMENT le nom/raison sociale — pas l'adresse.\n"
+      + "\n"
+      + "[RED FLAGS — MOTIFS DE REJET AU GUICHET]\n"
+      + "- Incoterm absent ou incompatible avec le transport\n"
+      + "- Mode de paiement à échéance sans durée précise\n"
+      + "- Origine des marchandises absente\n"
+      + "- Description vague ou générique des marchandises\n"
+      + "- Poids brut/net absent\n"
+      + "- Cachet ou signature manquants\n"
+      + "- Coordonnées bancaires fournisseur absentes\n"
+      + "\n"
+      + "Réponds UNIQUEMENT avec ce JSON valide sans markdown :\n"
+      + '{"verdict":"CONFORME","resume":"résumé du verdict en une phrase","donnees_extraites":{"numero_facture":"","date_emission":"","fournisseur":"","client":"","montant_ht":"","devise":"","incoterm":"","mode_paiement":"","code_sh":"","pays_origine":"","poids_brut":"","poids_net":"","objet":""},"points_conformes":[{"regle":"","detail":""}],"non_conformites":[{"regle":"","reference":"","anomalie":"","recommandation":""}],"red_flags":[{"motif":"","impact":""}]}\n'
+      + "Si tout conforme : non_conformites=[] et red_flags=[]. Si anomalies : verdict=NON_CONFORME.";
+
+    // === CONVERSION : PDF → images page par page, ou compression image ===
+    var imagesList = []; // tableau de base64 JPEG
+
+    if (mt === "application/pdf") {
+      // Conversion PDF → images via pdf.js — compression agressive
+      document.getElementById("cf-loader-txt").textContent = "Conversion du PDF en images…";
+      try {
+        var pdfData = Uint8Array.from(atob(b64), function(c){ return c.charCodeAt(0); });
+        var pdf = await pdfjsLib.getDocument({ data: pdfData }).promise;
+        var totalPages = Math.min(pdf.numPages, 5); // max 5 pages pour limiter les tokens
+        if (pdf.numPages > 5) {
+          cfToast("PDF de " + pdf.numPages + " pages — seules les 5 premières seront analysées.");
+        }
+        for (var p = 1; p <= totalPages; p++) {
+          document.getElementById("cf-loader-txt").textContent = "Conversion page " + p + "/" + totalPages + "…";
+          var page = await pdf.getPage(p);
+          // Résolution réduite : scale 1.2x, max 1100px pour limiter le payload
+          var scale = 1.2;
+          var viewport = page.getViewport({ scale: scale });
+          if (viewport.width > 1100) {
+            scale = 1100 / (viewport.width / scale);
+            viewport = page.getViewport({ scale: scale });
+          }
+          var cv = document.createElement("canvas");
+          cv.width = viewport.width;
+          cv.height = viewport.height;
+          var ctx = cv.getContext("2d");
+          await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+          var pageB64 = cv.toDataURL("image/jpeg", 0.50).split(",")[1];
+          imagesList.push(pageB64);
+          cv = null;
+        }
+      } catch(e) {
+        throw new Error("Impossible de lire ce PDF. Vérifiez qu'il n'est pas protégé par mot de passe. (" + e.message + ")");
+      }
+    } else {
+      // Compression image classique
+      try {
+        var imageB64 = await new Promise(function(res) {
+          var img = new Image();
+          img.onload = function() {
+            var MAX = 1200;
+            var w = img.width, h = img.height;
+            if (w > MAX || h > MAX) {
+              if (w > h) { h = Math.round(h*MAX/w); w = MAX; }
+              else { w = Math.round(w*MAX/h); h = MAX; }
+            }
+            var cv = document.createElement("canvas");
+            cv.width = w; cv.height = h;
+            cv.getContext("2d").drawImage(img, 0, 0, w, h);
+            res(cv.toDataURL("image/jpeg", 0.65).split(",")[1]);
+          };
+          img.src = "data:" + mt + ";base64," + b64;
+        });
+        imagesList.push(imageB64);
+      } catch(e) { imagesList.push(b64); }
+    }
+
+    // === Envoi par lots pour éviter le rate limit ===
+    // Si multi-pages : envoyer par batch de 2 pages max avec pause entre chaque
+    var BATCH_SIZE = 2;
+    var allResults = [];
+
+    // Fonction d'appel API avec retry exponentiel
+    async function cfApiCall(content, cle, tentatives) {
+      tentatives = tentatives || 5;
+      var delays = [0, 5000, 15000, 30000, 60000];
+      var resp;
+      for (var attempt = 0; attempt < tentatives; attempt++) {
+        if (delays[attempt] > 0) {
+          var secs = Math.round(delays[attempt]/1000);
+          document.getElementById("cf-loader-txt").textContent = "Rate limit — nouvelle tentative dans " + secs + "s…";
+          await new Promise(function(r){ setTimeout(r, delays[attempt]); });
+          document.getElementById("cf-loader-txt").textContent = "Analyse en cours…";
+        }
+        resp = await fetch("https://api.mistral.ai/v1/chat/completions", {
+          method: "POST",
+          headers: {"Content-Type":"application/json","Authorization":"Bearer " + cle},
+          body: JSON.stringify({model:CF_MODEL, max_tokens:4000, messages:[{role:"user", content: content}]})
+        });
+        if (resp.status === 429) { continue; }
+        break;
+      }
+      if (!resp || !resp.ok) {
+        var ed = resp ? await resp.json().catch(function(){return{};}) : {};
+        throw new Error((ed.error && ed.error.message) || (ed.message) || "Erreur HTTP " + (resp ? resp.status : "réseau"));
+      }
+      return await resp.json();
+    }
+
+    if (imagesList.length <= 2) {
+      // === Envoi unique : 1 ou 2 images ===
+      document.getElementById("cf-loader-txt").textContent = "Analyse en cours…";
+      var msgContent = [{ type: "text", text: prompt }];
+      for (var i = 0; i < imagesList.length; i++) {
+        msgContent.push({ type: "image_url", image_url: { url: "data:image/jpeg;base64," + imagesList[i] } });
+      }
+      var data = await cfApiCall(msgContent, cle);
+      var txt = ((data.choices||[])[0]||{}).message.content || "";
+      txt = txt.trim().replace(/^```json\s*/i,"").replace(/^```/,"").replace(/```$/,"").trim();
+      var rp; try { rp = JSON.parse(txt); } catch(e) { throw new Error("Réponse invalide — réessayez."); }
+      cfAfficher(rp, cfFichier.name);
+
+    } else {
+      // === Envoi par batch : analyser par lots puis fusionner ===
+      var batchResults = [];
+      for (var b = 0; b < imagesList.length; b += BATCH_SIZE) {
+        var batch = imagesList.slice(b, b + BATCH_SIZE);
+        var batchNum = Math.floor(b / BATCH_SIZE) + 1;
+        var totalBatches = Math.ceil(imagesList.length / BATCH_SIZE);
+        document.getElementById("cf-loader-txt").textContent = "Analyse lot " + batchNum + "/" + totalBatches + " (pages " + (b+1) + "-" + Math.min(b+BATCH_SIZE, imagesList.length) + ")…";
+
+        // Pause entre les lots pour éviter le rate limit
+        if (b > 0) {
+          document.getElementById("cf-loader-txt").textContent = "Pause anti-rate-limit (" + batchNum + "/" + totalBatches + ")…";
+          await new Promise(function(r){ setTimeout(r, 6000); });
+          document.getElementById("cf-loader-txt").textContent = "Analyse lot " + batchNum + "/" + totalBatches + "…";
+        }
+
+        var batchPrompt = prompt + "\n\n[NOTE : Ceci est le lot " + batchNum + "/" + totalBatches + " d'un document multi-pages. Analyse ces pages et fournis le JSON demandé.]";
+        var batchContent = [{ type: "text", text: batchPrompt }];
+        for (var j = 0; j < batch.length; j++) {
+          batchContent.push({ type: "image_url", image_url: { url: "data:image/jpeg;base64," + batch[j] } });
+        }
+
+        var bData = await cfApiCall(batchContent, cle);
+        var bTxt = ((bData.choices||[])[0]||{}).message.content || "";
+        bTxt = bTxt.trim().replace(/^```json\s*/i,"").replace(/^```/,"").replace(/```$/,"").trim();
+        try { batchResults.push(JSON.parse(bTxt)); } catch(e) { /* skip invalid batch */ }
+      }
+
+      // === Fusion des résultats de tous les lots ===
+      if (batchResults.length === 0) throw new Error("Aucun lot n'a produit de résultat valide — réessayez.");
+      var merged = {
+        verdict: "CONFORME",
+        resume: "",
+        donnees_extraites: {},
+        points_conformes: [],
+        non_conformites: [],
+        red_flags: []
+      };
+      batchResults.forEach(function(br) {
+        // Fusionner données extraites (premier non-vide gagne)
+        if (br.donnees_extraites) {
+          for (var k in br.donnees_extraites) {
+            if (br.donnees_extraites[k] && br.donnees_extraites[k] !== "" && br.donnees_extraites[k] !== "N/A" && !merged.donnees_extraites[k]) {
+              merged.donnees_extraites[k] = br.donnees_extraites[k];
+            }
+          }
+        }
+        // Accumuler conformités et anomalies
+        (br.points_conformes||[]).forEach(function(p) { merged.points_conformes.push(p); });
+        (br.non_conformites||[]).forEach(function(nc) { merged.non_conformites.push(nc); });
+        (br.red_flags||[]).forEach(function(rf) { merged.red_flags.push(rf); });
+        if (br.verdict === "NON_CONFORME") merged.verdict = "NON_CONFORME";
+        if (br.resume && !merged.resume) merged.resume = br.resume;
+      });
+      // Dédupliquer les points conformes par règle
+      var seen = {};
+      merged.points_conformes = merged.points_conformes.filter(function(p) {
+        if (seen[p.regle]) return false;
+        seen[p.regle] = true;
+        return true;
+      });
+      // Dédupliquer les non-conformités par règle+anomalie
+      var seenNc = {};
+      merged.non_conformites = merged.non_conformites.filter(function(nc) {
+        var key = (nc.regle||"") + "|" + (nc.anomalie||"");
+        if (seenNc[key]) return false;
+        seenNc[key] = true;
+        return true;
+      });
+      if (merged.non_conformites.length > 0 && merged.verdict === "CONFORME") merged.verdict = "NON_CONFORME";
+      if (!merged.resume) merged.resume = merged.verdict === "CONFORME" ? "Document conforme après analyse multi-pages." : "Anomalies détectées sur le document multi-pages.";
+
+      cfAfficher(merged, cfFichier.name);
+    }
+
+  } catch(err) {
+    document.getElementById("cf-loader").style.display = "none";
+    document.getElementById("cf-initial").style.display = "block";
+    cfToast(err.message.includes("401") ? "Clé API invalide." : err.message.includes("429") ? "Trop de requêtes." : (err.message.includes("fetch")||err.message.includes("network")) ? "Erreur réseau." : "Erreur : " + err.message);
+  } finally {
+    clearInterval(timer);
+    document.getElementById("cf-btn").disabled = false;
+  }
+}
+
+function cfAfficher(r, nomF) {
+  document.getElementById("cf-loader").style.display = "none";
+  document.getElementById("cf-initial").style.display = "none";
+  var nbOk = (r.points_conformes||[]).length, nbKo = (r.non_conformites||[]).length;
+  var score = (nbOk+nbKo)>0 ? Math.round(nbOk/(nbOk+nbKo)*100) : 100;
+  var isOk = r.verdict==="CONFORME" || nbKo===0;
+  var C = isOk?"#059669":nbKo<=2?"#d97706":"#dc2626";
+  var F = isOk?"#ecfdf5":nbKo<=2?"#fffbeb":"#fef2f2";
+  var I = isOk?"fa-check-circle":nbKo<=2?"fa-exclamation-triangle":"fa-times-circle";
+  var L = isOk?"Conforme":nbKo<=2?"Conforme avec réserves":"Non conforme";
+  var h = "";
+
+  h += "<div style='background:"+F+";border:2px solid "+C+";border-radius:2px;padding:1.5rem 1.75rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:1.25rem;'>"
+    + "<div style='width:56px;height:56px;border-radius:50%;background:"+C+";display:flex;align-items:center;justify-content:center;flex-shrink:0;'><i class='fa "+I+"' style='color:#fff;font-size:1.5rem;'></i></div>"
+    + "<div style='flex:1;'><div style='font-family:Jost,sans-serif;font-size:0.66rem;font-weight:500;text-transform:uppercase;letter-spacing:0.15em;color:"+C+";margin-bottom:0.22rem;'>"+L+" — "+nomF+"</div>"
+    + "<div style='font-family:\"Playfair Display\",serif;font-size:1.4rem;color:#1e293b;font-weight:600;line-height:1.3;'>"+(r.resume||"")+"</div></div>"
+    + "<div style='text-align:center;flex-shrink:0;padding-left:1rem;border-left:1px solid rgba(0,0,0,0.08);'>"
+    + "<div style='font-family:\"Playfair Display\",serif;font-size:2.4rem;font-weight:600;color:"+C+";line-height:1;'>"+score+"%</div>"
+    + "<div style='font-family:Jost,sans-serif;font-size:0.6rem;text-transform:uppercase;letter-spacing:0.1em;color:#64748b;'>Score</div></div></div>";
+
+  if (r.donnees_extraites) {
+    var d=r.donnees_extraites, lb={numero_facture:"N° facture",date_emission:"Date",fournisseur:"Fournisseur",client:"Client",montant_ht:"Montant HT",taux_tva:"TVA",montant_ttc:"TTC",devise:"Devise",objet:"Objet"}, items="";
+    for (var k in lb) { if (d[k]&&d[k]!=""&&d[k]!="N/A") items += "<div style='background:#f8f9fb;border-radius:2px;padding:0.5rem 0.75rem;'><div style='font-family:Jost,sans-serif;font-size:0.6rem;text-transform:uppercase;letter-spacing:0.08em;color:#94a3b8;margin-bottom:0.1rem;'>"+lb[k]+"</div><div style='font-family:Jost,sans-serif;font-size:0.82rem;color:#1e293b;'>"+d[k]+"</div></div>"; }
+    if (items) h += "<div style='background:#fff;border:1px solid #e2e8f0;border-radius:2px;padding:1.25rem 1.5rem;margin-bottom:1.5rem;'><div style='font-family:Jost,sans-serif;font-size:0.66rem;font-weight:500;text-transform:uppercase;letter-spacing:0.14em;color:var(--gold);margin-bottom:0.8rem;'><i class='fa fa-table' style='margin-right:0.4rem;'></i>Données extraites</div><div style='display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:0.5rem;'>"+items+"</div></div>";
+  }
+
+  if (nbKo > 0) {
+    h += "<div style='margin-bottom:1.5rem;'><div style='font-family:Jost,sans-serif;font-size:0.66rem;font-weight:500;text-transform:uppercase;letter-spacing:0.14em;color:#dc2626;margin-bottom:0.85rem;display:flex;align-items:center;gap:0.45rem;'><i class='fa fa-triangle-exclamation'></i> "+nbKo+" anomalie(s) — Actions correctives requises</div>";
+    (r.non_conformites||[]).forEach(function(nc) {
+      h += "<div style='background:#fff;border:1px solid #fecaca;border-left:4px solid #dc2626;border-radius:0 2px 2px 0;padding:1.15rem 1.3rem;margin-bottom:0.75rem;'>"
+        + "<div style='display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:0.5rem;'><div style='font-family:Jost,sans-serif;font-size:0.85rem;font-weight:500;color:#1e293b;'>"+(nc.regle||"")+"</div>"
+        + (nc.reference ? "<span style='font-family:Jost,sans-serif;font-size:0.62rem;background:rgba(220,38,38,0.08);color:#dc2626;padding:0.15rem 0.55rem;border-radius:999px;white-space:nowrap;flex-shrink:0;'>"+nc.reference+"</span>" : "")
+        + "</div><div style='font-family:Jost,sans-serif;font-size:0.82rem;color:#7f1d1d;margin-bottom:0.65rem;line-height:1.55;'><i class='fa fa-times-circle' style='color:#dc2626;margin-right:0.3rem;'></i>"+(nc.anomalie||"")+"</div>"
+        + "<div style='background:rgba(201,146,59,0.07);border:1px solid rgba(201,146,59,0.2);border-radius:2px;padding:0.7rem 0.9rem;'><div style='font-family:Jost,sans-serif;font-size:0.63rem;font-weight:500;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold);margin-bottom:0.25rem;'><i class='fa fa-lightbulb' style='margin-right:0.3rem;'></i>Recommandation</div>"
+        + "<div style='font-family:Jost,sans-serif;font-size:0.82rem;color:#78350f;line-height:1.6;'>"+(nc.recommandation||"")+"</div></div></div>";
+    });
+    h += "</div>";
+  }
+
+  if (nbOk > 0) {
+    h += "<div style='background:#fff;border:1px solid #e2e8f0;border-radius:2px;padding:1.25rem 1.5rem;margin-bottom:1rem;'><div style='font-family:Jost,sans-serif;font-size:0.66rem;font-weight:500;text-transform:uppercase;letter-spacing:0.14em;color:#059669;margin-bottom:0.8rem;display:flex;align-items:center;gap:0.45rem;'><i class='fa fa-check-circle'></i> "+nbOk+" point(s) conforme(s)</div><div style='display:flex;flex-direction:column;gap:0.45rem;'>";
+    (r.points_conformes||[]).forEach(function(p) {
+      h += "<div style='display:flex;align-items:flex-start;gap:0.55rem;'><i class='fa fa-check-circle' style='color:#059669;font-size:0.75rem;margin-top:3px;flex-shrink:0;'></i><div><span style='font-family:Jost,sans-serif;font-size:0.82rem;font-weight:500;color:#1e293b;'>"+(p.regle||"")+"</span>"+(p.detail?"<span style='font-family:Jost,sans-serif;font-size:0.78rem;color:#64748b;'> — "+p.detail+"</span>":"")+"</div></div>";
+    });
+    h += "</div></div>";
+  }
+
+  if (isOk && nbKo===0) h += "<div style='background:#ecfdf5;border:1px solid rgba(5,150,105,0.3);border-radius:2px;padding:1.5rem;text-align:center;margin-bottom:1rem;'><i class='fa fa-circle-check' style='font-size:2rem;color:#059669;margin-bottom:0.6rem;display:block;'></i><div style='font-family:\"Playfair Display\",serif;font-size:1.4rem;color:#065f46;margin-bottom:0.4rem;'>Document conforme</div><p style='font-family:Jost,sans-serif;font-size:0.84rem;color:#047857;font-weight:300;margin:0;'>Aucune anomalie détectée.</p></div>";
+
+  h += "<div style='margin-top:1rem;text-align:right;'><button onclick=\"cfReset();document.getElementById('cf-result').innerHTML='';document.getElementById('cf-initial').style.display='block';\" class='btn-detail' style='margin-top:0;'><i class='fa fa-rotate-left'></i> Nouvelle analyse</button></div>";
+  document.getElementById("cf-result").innerHTML = h;
+}
+
+function cfToast(msg) {
+  var t = document.getElementById("cf-toast-box");
+  if (!t) {
+    t = document.createElement("div");
+    t.id = "cf-toast-box";
+    t.style.cssText = "position:fixed;bottom:6rem;left:50%;transform:translateX(-50%) translateY(7rem);background:#1e293b;color:#fff;font-family:Jost,sans-serif;font-size:0.82rem;padding:0.8rem 1.5rem;border-radius:2px;border:1px solid rgba(201,146,59,0.25);z-index:20000;transition:transform 0.35s;display:flex;align-items:center;gap:0.5rem;max-width:90vw;";
+    t.innerHTML = "<i class='fa fa-exclamation-triangle' style='color:var(--gold);flex-shrink:0;'></i><span id='cf-toast-txt'></span>";
+    document.body.appendChild(t);
+  }
+  document.getElementById("cf-toast-txt").textContent = msg;
+  t.style.transform = "translateX(-50%) translateY(0)";
+  clearTimeout(t._t);
+  t._t = setTimeout(function() { t.style.transform = "translateX(-50%) translateY(7rem)"; }, 5000);
+}
+</script>
+
+<!-- WhatsApp flottant -->
+<a href="https://wa.me/213782903294?text=Bonjour%2C%20je%20souhaite%20un%20conseil%20urgent" target="_blank" rel="noopener noreferrer"
+   class="fixed bottom-6 right-6 z-[10001] w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-2xl hover:scale-105 transition-transform duration-300">
+  <i class="fa-brands fa-whatsapp text-2xl"></i>
+</a>
+
+<script>
+  function toggleFaq(btn) {
+    const item = btn.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+  function submitForm() {
+    document.getElementById('contact-form').classList.add('hidden');
+    document.getElementById('form-success').classList.remove('hidden');
+  }
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

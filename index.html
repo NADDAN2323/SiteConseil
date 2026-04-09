@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conseil & Stratégie DZ — Cabinet de Conseil — Algérie</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{--deep:#020617;--dark:#0A0E1A;--navy:#0F172A;--mid:#1E293B;--slate:#334155;--muted:#64748B;--gold:#CA8A04;--gold-lt:#EAB308;--bg:#F8FAFC;--bg-warm:#F5F4F0;--text:#020617;--trust:#1E40AF;--success:#059669;--card-sh:0 4px 24px rgba(2,6,23,.08),0 1px 4px rgba(2,6,23,.04);--card-sh-lg:0 20px 60px rgba(2,6,23,.14),0 6px 20px rgba(2,6,23,.06);}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Jost',system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;cursor:none;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:9998;opacity:.35;}
+#preloader{position:fixed;inset:0;background:var(--dark);z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.pl-logo{font-family:'Playfair Display',serif;font-size:2.1rem;font-weight:600;color:#fff;letter-spacing:.03em;opacity:0;}
+.pl-sub{font-family:'Jost',sans-serif;font-size:.58rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-top:.4rem;opacity:0;}
+.pl-bar{width:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin-top:1.8rem;}
+.cur-dot{width:8px;height:8px;background:var(--gold);border-radius:50%;position:fixed;pointer-events:none;z-index:99997;transform:translate(-50%,-50%);transition:width .2s,height .2s;}
+.cur-ring{width:36px;height:36px;border:1.5px solid rgba(202,138,4,.4);border-radius:50%;position:fixed;pointer-events:none;z-index:99996;transform:translate(-50%,-50%);transition:width .25s,height .25s,border-color .25s;}
+#spb{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold-lt));z-index:99000;width:0%;}
+#mainNav{position:fixed;top:1rem;left:1rem;right:1rem;z-index:9000;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);background:rgba(10,14,26,.88);border:1px solid rgba(202,138,4,.18);border-radius:12px;box-shadow:0 8px 32px rgba(2,6,23,.35);transition:background .3s,box-shadow .3s;opacity:0;transform:translateY(-20px);}
+#mainNav.scrolled{background:rgba(10,14,26,.97);box-shadow:0 12px 40px rgba(2,6,23,.5);}
+.nav-inner{max-width:1280px;margin:0 auto;padding:0 1.25rem;display:flex;align-items:center;justify-content:space-between;height:62px;}
+.logo-link{font-family:'Playfair Display',serif;font-weight:600;font-size:1.2rem;color:#fff;text-decoration:none;display:flex;flex-direction:column;line-height:1.15;}
+.logo-sub{font-family:'Jost',sans-serif;font-weight:300;font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);}
+.nav-links{display:flex;align-items:center;gap:1.75rem;}
+.nav-link{font-family:'Jost',sans-serif;font-weight:500;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6);text-decoration:none;position:relative;padding-bottom:2px;transition:color .25s;}
+.nav-link::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1px;background:var(--gold);transition:width .3s cubic-bezier(.25,.46,.45,.94);}
+.nav-link:hover,.nav-link.active{color:var(--gold-lt);}
+.nav-link:hover::after{width:100%;}
+.burger{display:none;background:none;border:none;color:#fff;font-size:1.2rem;cursor:pointer;padding:.5rem;}
+#mobile-menu{display:none;background:rgba(10,14,26,.98);border-top:1px solid rgba(202,138,4,.12);border-radius:0 0 12px 12px;padding:1.5rem;flex-direction:column;gap:1.25rem;}
+#mobile-menu.open{display:flex;}
+.hero-bg{background:linear-gradient(145deg,var(--dark) 0%,var(--navy) 50%,#0D1F3C 100%);min-height:100vh;display:flex;align-items:center;padding-top:6rem;position:relative;overflow:hidden;}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(202,138,4,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(202,138,4,.035) 1px,transparent 1px);background-size:64px 64px;}
+.orb{position:absolute;border-radius:50%;filter:blur(100px);pointer-events:none;}
+.orb1{width:600px;height:600px;background:radial-gradient(circle,rgba(202,138,4,.08) 0%,transparent 70%);top:-20%;right:-10%;animation:orb1 16s ease-in-out infinite;}
+.orb2{width:450px;height:450px;background:radial-gradient(circle,rgba(30,41,59,.9) 0%,transparent 70%);bottom:-15%;left:-10%;animation:orb2 19s ease-in-out infinite;}
+.orb3{width:250px;height:250px;background:radial-gradient(circle,rgba(202,138,4,.05) 0%,transparent 70%);top:50%;left:40%;animation:orb3 12s ease-in-out infinite;}
+@keyframes orb1{0%,100%{transform:translate(0,0);}50%{transform:translate(-28px,20px);}}
+@keyframes orb2{0%,100%{transform:translate(0,0);}50%{transform:translate(20px,-32px);}}
+@keyframes orb3{0%,100%{transform:translate(0,0);}33%{transform:translate(14px,-16px);}66%{transform:translate(-10px,12px);}}
+.hero-inner{position:relative;z-index:10;max-width:1280px;margin:0 auto;padding:4rem 2.5rem 5rem;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(202,138,4,.1);border:1px solid rgba(202,138,4,.28);border-radius:100px;padding:.38rem 1rem .38rem .5rem;margin-bottom:1.75rem;opacity:0;}
+.badge-dot{width:6px;height:6px;background:var(--gold-lt);border-radius:50%;animation:bpulse 2s ease-in-out infinite;}
+.badge-txt{font-family:'Jost',sans-serif;font-size:.67rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-lt);}
+@keyframes bpulse{0%,100%{box-shadow:0 0 0 0 rgba(234,179,8,.5);}50%{box-shadow:0 0 0 6px rgba(234,179,8,0);}}
+.hero-h1{font-family:'Playfair Display',serif;font-weight:500;line-height:1.08;font-size:clamp(3rem,6vw,5.5rem);color:#fff;margin-bottom:1.5rem;opacity:0;}
+.hero-h1 em{color:var(--gold-lt);font-style:italic;}
+.hero-p{color:rgba(255,255,255,.58);font-size:1.05rem;max-width:500px;font-weight:300;line-height:1.75;margin-bottom:2.5rem;opacity:0;}
+.hero-btns{display:flex;gap:.75rem;flex-wrap:wrap;opacity:0;}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:3.5rem;}
+.stat-card{border:1px solid rgba(202,138,4,.18);background:rgba(255,255,255,.04);backdrop-filter:blur(12px);border-radius:12px;padding:1.25rem;transition:border-color .35s,transform .35s;cursor:pointer;opacity:0;}
+.stat-card:hover{border-color:rgba(202,138,4,.5);transform:translateY(-4px);}
+.stat-big-hero{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:500;color:var(--gold-lt);line-height:1;margin-bottom:.35rem;}
+.stat-label{color:rgba(255,255,255,.5);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;}
+.stat-sub{color:rgba(255,255,255,.28);font-size:.68rem;margin-top:.2rem;}
+.hero-right{display:flex;flex-direction:column;gap:1.25rem;opacity:0;}
+.hero-card{border-radius:14px;padding:1.5rem;transition:transform .3s,border-color .3s;}
+.hero-card-gold{background:rgba(255,255,255,.05);border:1px solid rgba(202,138,4,.3);}
+.hero-card-dark{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);}
+.hero-card:hover{transform:translateY(-4px);}
+.doc-header{display:flex;align-items:center;gap:.85rem;margin-bottom:.85rem;}
+.doc-icon{width:38px;height:38px;background:rgba(202,138,4,.14);border:1px solid rgba(202,138,4,.35);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.doc-tag{font-family:'Jost',sans-serif;font-weight:500;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);}
+.doc-title{font-family:'Playfair Display',serif;font-size:1.15rem;color:#fff;line-height:1.2;}
+.doc-desc{font-family:'Jost',sans-serif;font-size:.8rem;color:rgba(255,255,255,.45);font-weight:300;line-height:1.65;margin-bottom:1rem;}
+.inst-label{font-family:'Jost',sans-serif;font-weight:500;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.85rem;display:flex;align-items:center;gap:.5rem;}
+.inst-link{display:flex;align-items:flex-start;gap:.55rem;color:rgba(255,255,255,.58);text-decoration:none;font-family:'Jost',sans-serif;font-weight:300;padding:.45rem .65rem;border-radius:6px;transition:background .2s,color .2s,transform .2s;}
+.inst-link:hover{background:rgba(202,138,4,.09);color:var(--gold-lt);transform:translateX(4px);}
+.inst-link i{font-size:.6rem;color:var(--gold);flex-shrink:0;margin-top:3px;}
+.inst-link span{font-size:.8rem;}
+.inst-link small{opacity:.4;font-size:.72rem;}
+.scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;opacity:.35;animation:scrollHint 2.5s ease-in-out infinite;}
+.scroll-line{width:1px;height:42px;background:linear-gradient(to bottom,transparent,var(--gold));}
+@keyframes scrollHint{0%,100%{opacity:.25;transform:translateX(-50%) translateY(0);}50%{opacity:.55;transform:translateX(-50%) translateY(6px);}}
+.marquee-wrap{background:var(--dark);border-top:1px solid rgba(202,138,4,.18);border-bottom:1px solid rgba(202,138,4,.18);overflow:hidden;}
+.marquee-track{display:flex;width:max-content;animation:mqScroll 35s linear infinite;padding:.8rem 0;}
+.marquee-track:hover{animation-play-state:paused;}
+.mq-item{display:inline-flex;align-items:center;gap:1.2rem;padding:0 2.5rem;font-family:'Jost',sans-serif;font-size:.68rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.38);white-space:nowrap;flex-shrink:0;}
+.mq-sep{width:4px;height:4px;background:var(--gold);border-radius:50%;opacity:.6;flex-shrink:0;}
+@keyframes mqScroll{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+.trust-strip{background:var(--bg-warm);border-top:1px solid rgba(2,6,23,.07);border-bottom:1px solid rgba(2,6,23,.07);padding:2rem 0;}
+.trust-inner{max-width:1280px;margin:0 auto;padding:0 2rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1rem;}
+.trust-badge{display:inline-flex;align-items:center;gap:.6rem;padding:.75rem 1.5rem;border:1px solid rgba(2,6,23,.08);border-radius:8px;background:#fff;box-shadow:0 1px 4px rgba(2,6,23,.06);transition:box-shadow .25s,border-color .25s,transform .25s;cursor:pointer;opacity:0;transform:scale(.85);}
+.trust-badge:hover{box-shadow:0 4px 16px rgba(2,6,23,.12);border-color:rgba(202,138,4,.3);transform:translateY(-3px) scale(1);}
+.trust-badge span{font-family:'Jost',sans-serif;font-size:.78rem;font-weight:500;color:var(--navy);}
+.sw{max-width:1280px;margin:0 auto;padding:0 2rem;}
+.section-tag{font-family:'Jost',sans-serif;font-weight:500;font-size:.67rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:.65rem;margin-bottom:1.25rem;}
+.section-tag::before{content:'';display:inline-block;width:22px;height:1px;background:var(--gold);flex-shrink:0;}
+.section-tag.center{justify-content:center;}
+.hs{font-family:'Playfair Display',serif;font-weight:500;line-height:1.1;}
+.gold-line{width:56px;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold-lt));border-radius:1px;}
+.gs{opacity:0;}
+.gs-u{opacity:0;transform:translateY(40px);}
+.gs-l{opacity:0;transform:translateX(-50px);}
+.gs-r{opacity:0;transform:translateX(50px);}
+#services{padding:7rem 0;background:#fff;}
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:4rem;}
+.svc-card{background:#fff;border:1px solid rgba(2,6,23,.09);border-radius:12px;position:relative;overflow:hidden;transition:box-shadow .35s,transform .35s,border-color .35s;cursor:pointer;box-shadow:var(--card-sh);padding:2rem;display:flex;flex-direction:column;}
+.svc-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:0;background:linear-gradient(180deg,var(--gold),var(--gold-lt));transition:height .45s cubic-bezier(.25,.46,.45,.94);}
+.svc-card:hover{box-shadow:var(--card-sh-lg);transform:translateY(-8px);border-color:rgba(202,138,4,.25);}
+.svc-card:hover::before{height:100%;}
+.svc-num{position:absolute;top:1.25rem;right:1.5rem;font-family:'Playfair Display',serif;font-size:4rem;font-weight:400;color:rgba(15,23,42,.04);line-height:1;user-select:none;transition:color .35s;}
+.svc-card:hover .svc-num{color:rgba(202,138,4,.07);}
+.svc-icon{width:50px;height:50px;background:linear-gradient(135deg,rgba(15,23,42,.06),rgba(15,23,42,.1));border:1px solid rgba(15,23,42,.12);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;transition:background .3s,border-color .3s;}
+.svc-card:hover .svc-icon{background:linear-gradient(135deg,rgba(202,138,4,.1),rgba(202,138,4,.18));border-color:rgba(202,138,4,.3);}
+.svc-h3{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--navy);margin-bottom:.75rem;}
+.svc-p{color:var(--muted);font-size:.87rem;font-weight:300;line-height:1.7;flex:1;}
+.svc-list{list-style:none;margin-top:1.25rem;display:flex;flex-direction:column;gap:.6rem;}
+.svc-list li{display:flex;align-items:center;gap:.65rem;font-size:.85rem;color:var(--slate);}
+.svc-list li i{color:var(--gold);font-size:.75rem;}
+#process{padding:7rem 0;background:var(--dark);position:relative;overflow:hidden;}
+#process::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(202,138,4,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(202,138,4,.025) 1px,transparent 1px);background-size:80px 80px;}
+.proc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin-top:4rem;}
+.proc-card{padding:2.5rem;border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.025);border-radius:12px;transition:border-color .35s,transform .35s;cursor:pointer;}
+.proc-card:hover{border-color:rgba(202,138,4,.28);transform:translateY(-6px);}
+.proc-num{font-family:'Playfair Display',serif;font-size:5rem;font-weight:400;color:rgba(202,138,4,.1);line-height:1;margin-bottom:1.5rem;transition:color .35s;}
+.proc-card:hover .proc-num{color:rgba(202,138,4,.25);}
+.proc-ico{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:rgba(202,138,4,.1);border:1px solid rgba(202,138,4,.25);margin-bottom:1rem;}
+.proc-h4{font-family:'Playfair Display',serif;font-size:1.1rem;color:#fff;margin-bottom:.75rem;}
+.proc-p{font-family:'Jost',sans-serif;font-size:.83rem;color:rgba(255,255,255,.48);font-weight:300;line-height:1.7;}
+.stats-band{background:linear-gradient(135deg,var(--dark),var(--navy));border-top:1px solid rgba(202,138,4,.15);border-bottom:1px solid rgba(202,138,4,.15);padding:5rem 0;}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);}
+.stat-item{text-align:center;padding:0 2rem;}
+.stat-item+.stat-item{border-left:1px solid rgba(255,255,255,.08);}
+.stat-number{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,5.5vw,4.5rem);font-weight:500;line-height:1;color:var(--gold-lt);}
+.stat-desc{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-top:.75rem;}
+#about{padding:7rem 0;background:linear-gradient(160deg,var(--dark) 0%,var(--navy) 60%,#0D1F3C 100%);position:relative;overflow:hidden;}
+#about::before{content:'';position:absolute;top:0;right:0;width:45%;height:100%;background:radial-gradient(ellipse at right center,rgba(202,138,4,.06),transparent 70%);}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+.pillar{border-bottom:1px solid rgba(202,138,4,.1);padding-bottom:1.75rem;margin-bottom:1.75rem;display:flex;gap:1.25rem;align-items:flex-start;transition:border-color .3s;}
+.pillar:last-child{border-bottom:none;margin:0;padding:0;}
+.pillar:hover{border-color:rgba(202,138,4,.32);}
+.pillar-ico{flex-shrink:0;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:rgba(202,138,4,.12);border:1px solid rgba(202,138,4,.25);transition:background .3s,transform .3s;}
+.pillar:hover .pillar-ico{background:rgba(202,138,4,.22);transform:scale(1.1);}
+#faq{padding:7rem 0;background:#fff;}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;}
+.faq-item{border-bottom:1px solid rgba(2,6,23,.08);}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;padding:1.3rem 0;font-family:'Jost',sans-serif;font-weight:500;font-size:.92rem;color:var(--navy);background:transparent;border:none;cursor:pointer;text-align:left;gap:1rem;transition:color .2s;}
+.faq-q:hover{color:var(--gold);}
+.faq-ico{flex-shrink:0;width:26px;height:26px;border-radius:50%;border:1.5px solid rgba(202,138,4,.35);display:flex;align-items:center;justify-content:center;transition:transform .3s,background .3s;color:var(--gold);font-size:.65rem;}
+.faq-item.open .faq-ico{transform:rotate(45deg);background:rgba(202,138,4,.12);}
+.faq-ans{max-height:0;overflow:hidden;transition:max-height .45s ease,padding .3s;}
+.faq-item.open .faq-ans{max-height:400px;padding-bottom:1.3rem;}
+.faq-ans-inner{font-family:'Jost',sans-serif;font-size:.88rem;color:var(--muted);font-weight:300;line-height:1.75;}
+#contact{padding:7rem 0;background:var(--bg);}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;}
+.ci-item{display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.5rem;}
+.ci-ico{width:44px;height:44px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:10px;background:rgba(15,23,42,.06);border:1px solid rgba(15,23,42,.1);}
+.cfw{background:#fff;border:1px solid rgba(2,6,23,.09);border-radius:16px;padding:2.5rem;box-shadow:var(--card-sh);transition:box-shadow .3s;}
+.cfw:hover{box-shadow:var(--card-sh-lg);}
+.inp{width:100%;border:1.5px solid rgba(2,6,23,.12);border-radius:8px;padding:.9rem 1rem;font-family:'Jost',sans-serif;font-size:.9rem;color:var(--text);background:#fff;transition:border-color .25s,box-shadow .25s;outline:none;display:block;margin-bottom:1rem;}
+.inp:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(15,23,42,.08);}
+.inp::placeholder{color:#94A3B8;}
+.inp-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;}
+.inp-row .inp{margin-bottom:0;}
+footer{background:var(--dark);border-top:1px solid rgba(202,138,4,.12);padding:4rem 0 2rem;}
+.ft-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:2.5rem;padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,.06);}
+.ft-inp{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.1);border-radius:8px;padding:.72rem 1rem;font-family:'Jost',sans-serif;font-size:.82rem;color:#fff;outline:none;transition:border-color .25s;width:100%;}
+.ft-inp::placeholder{color:rgba(255,255,255,.3);}
+.ft-inp:focus{border-color:rgba(202,138,4,.5);}
+.ft-bot{display:flex;align-items:center;justify-content:space-between;padding-top:1.5rem;gap:1rem;flex-wrap:wrap;}
+.btn-p{background:var(--gold);color:var(--dark);font-family:'Jost',sans-serif;font-weight:600;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;padding:1rem 2.5rem;border:none;border-radius:8px;cursor:pointer;transition:background .25s,box-shadow .25s,transform .2s;display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;}
+.btn-p:hover{background:var(--gold-lt);box-shadow:0 8px 28px rgba(202,138,4,.45);transform:translateY(-2px);}
+.btn-p:active{transform:scale(.97);}
+.btn-s{background:transparent;color:#fff;font-family:'Jost',sans-serif;font-weight:500;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;padding:.95rem 2.2rem;border:1.5px solid rgba(255,255,255,.22);border-radius:8px;cursor:pointer;transition:border-color .25s,color .25s,background .25s,transform .2s;display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;}
+.btn-s:hover{border-color:rgba(202,138,4,.6);color:var(--gold-lt);background:rgba(202,138,4,.06);transform:translateY(-2px);}
+.btn-d{display:inline-flex;align-items:center;gap:.5rem;font-family:'Jost',sans-serif;font-weight:500;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);border:1.5px solid rgba(15,23,42,.18);border-radius:8px;padding:.65rem 1.3rem;background:transparent;cursor:pointer;transition:all .25s;text-decoration:none;margin-top:1.25rem;}
+.btn-d:hover{background:var(--navy);color:#fff;border-color:var(--navy);}
+#wa-btn{position:fixed;bottom:1.5rem;right:1.5rem;z-index:10001;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 28px rgba(37,211,102,.38);transition:transform .25s,box-shadow .25s;text-decoration:none;opacity:0;transform:scale(0);}
+#wa-btn:hover{transform:scale(1.12)!important;box-shadow:0 12px 38px rgba(37,211,102,.55);}
+@media(max-width:1024px){.hero-inner{grid-template-columns:1fr;}.svc-grid,.proc-grid{grid-template-columns:1fr 1fr;}.stats-grid{grid-template-columns:1fr 1fr;}.stat-item+.stat-item{border-left:none;}.why-grid,.faq-grid,.contact-grid{grid-template-columns:1fr;}.ft-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:640px){.hero-inner{padding:3rem 1.25rem 4rem;}.hero-h1{font-size:2.6rem;}.hero-stats{grid-template-columns:1fr;}.svc-grid,.proc-grid{grid-template-columns:1fr;}.stats-grid{grid-template-columns:1fr 1fr;}.nav-links{display:none;}.burger{display:block;}.ft-grid{grid-template-columns:1fr;}.btn-p,.btn-d{width:100%;justify-content:center;}.inp-row{grid-template-columns:1fr;}.cur-dot,.cur-ring{display:none;}body{cursor:default;}}
+@media(prefers-reduced-motion:reduce){*,.orb,.marquee-track{animation:none!important;transition:none!important;}.gs,.gs-u,.gs-l,.gs-r,.trust-badge{opacity:1!important;transform:none!important;}}
+</style>
+</head>
+<body>
+<div id="preloader"><div class="pl-logo">Conseil &amp; Stratégie <span style="color:var(--gold)">DZ</span></div><div class="pl-sub">Cabinet de Conseil — Algérie</div><div class="pl-bar" id="plBar"></div></div>
+<div class="cur-dot" id="curDot"></div>
+<div class="cur-ring" id="curRing"></div>
+<div id="spb"></div>
+<nav id="mainNav">
+  <div class="nav-inner">
+    <a href="#accueil" class="logo-link">Conseil &amp; Stratégie <span style="color:var(--gold)">DZ</span><small class="logo-sub">Cabinet de Conseil</small></a>
+    <div class="nav-links">
+      <a href="#accueil" class="nav-link active">Accueil</a>
+      <a href="#services" class="nav-link">Services</a>
+      <a href="loi-finance.html" class="nav-link">Loi de Finance</a>
+      <a href="etudes-sectorielles.html" class="nav-link">Études</a>
+      <a href="conformite.html" class="nav-link">Conformité</a>
+      <a href="politique-dividendes-cessions.html" class="nav-link">Dividendes & Cessions</a>
+      <a href="#about" class="nav-link">À Propos</a>
+      <a href="#contact" class="nav-link">Contact</a>
+      <a href="#contact" class="btn-p" style="padding:.6rem 1.4rem;font-size:.72rem;">Demande de devis</a>
+    </div>
+    <button class="burger" onclick="toggleMenu()"><i class="fa fa-bars" id="burgerIco"></i></button>
+  </div>
+  <div id="mobile-menu">
+    <a href="#accueil" class="nav-link" onclick="toggleMenu()">Accueil</a>
+    <a href="#services" class="nav-link" onclick="toggleMenu()">Services</a>
+    <a href="loi-finance.html" class="nav-link">Loi de Finance</a>
+    <a href="etudes-sectorielles.html" class="nav-link">Études</a>
+    <a href="conformite.html" class="nav-link">Conformité</a>
+    <a href="politique-dividendes-cessions.html" class="nav-link">Dividendes & Cessions</a>
+    <a href="#about" class="nav-link" onclick="toggleMenu()">À Propos</a>
+    <a href="#contact" class="nav-link" onclick="toggleMenu()">Contact</a>
+    <a href="#contact" class="btn-p" style="justify-content:center" onclick="toggleMenu()">Demande de devis</a>
+</div>
+</nav>
+
+<section id="accueil" class="hero-bg">
+  <div class="hero-grid"></div><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge" id="hBadge"><span class="badge-dot"></span><span class="badge-txt">Cabinet de Conseil — Alger, Algérie</span></div>
+      <h1 class="hero-h1" id="hH1">Votre Vision.<br><em>Notre Expertise.</em><br>Votre Succès.</h1>
+      <p class="hero-p" id="hP">Nous accompagnons dirigeants et investisseurs avec rigueur et professionnalisme — études de faisabilité, stratégies d'expansion, optimisation fiscale et DAT / Bons de trésor / Obligations.</p>
+      <div class="hero-btns" id="hBtns">
+        <a href="#contact" class="btn-p"><i class="fa fa-arrow-right" style="font-size:.75rem"></i> Consulter nos experts</a>
+        <a href="#services" class="btn-s">Nos services</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card" id="sc1"><div class="stat-big-hero"><span class="counter" data-target="5">0</span></div><div class="stat-label">Experts finance</div><div class="stat-sub">+12 ans d'expérience</div></div>
+        <div class="stat-card" id="sc2"><div class="stat-big-hero">360°</div><div class="stat-label">Accompagnement sur mesure</div></div>
+        <div class="stat-card" id="sc3"><div class="stat-big-hero" style="font-size:1.45rem;line-height:1.2">Suivi continu</div><div class="stat-label">Jusqu'à vos objectifs</div></div>
+      </div>
+    </div>
+    <div class="hero-right" id="hRight">
+      <div class="hero-card hero-card-gold">
+        <div class="doc-header"><div class="doc-icon"><i class="fa fa-file-pdf" style="color:var(--gold);font-size:.9rem"></i></div><div><div class="doc-tag">Document officiel</div><div class="doc-title">Loi de Finance 2026</div></div></div>
+        <p class="doc-desc">Consultez et téléchargez le texte intégral de la Loi de Finance 2026 publiée au Journal Officiel de la République Algérienne.</p>
+        <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+          <a href="loi-finance.html" class="btn-p" style="flex:1;justify-content:center"><i class="fa fa-eye" style="font-size:.75rem"></i> Notre Analyse</a>
+          <a href="https://www.mf.gov.dz/images/pdf/loidefinance/Loi_de_Finances_2026_FR.pdf" target="_blank" class="btn-s" style="flex:1;justify-content:center"><i class="fa fa-download" style="font-size:.75rem"></i> Télécharger</a>
+        </div>
+      </div>
+      <div class="hero-card hero-card-dark">
+        <div class="inst-label"><i class="fa fa-link" style="font-size:.65rem"></i> Organismes & Portails Officiels</div>
+        <a href="http://www.douane.gov.dz" target="_blank" class="inst-link"><i class="fa fa-external-link-alt"></i><span>Douanes Algériennes <small>(DGD)</small></span></a>
+        <a href="https://sidjilcom.cnrc.dz" target="_blank" class="inst-link"><i class="fa fa-external-link-alt"></i><span>CNRC – Sidjilcom <small>(Registre)</small></span></a>
+        <a href="https://import.mcepe.gov.dz" target="_blank" class="inst-link"><i class="fa fa-external-link-alt"></i><span>PPI <small>(Importation)</small></span></a>
+        <a href="http://www.impots.dz" target="_blank" class="inst-link"><i class="fa fa-external-link-alt"></i><span>Direction Générale des Impôts <small>(DGI)</small></span></a>
+        <a href="http://www.bank-of-algeria.dz" target="_blank" class="inst-link"><i class="fa fa-external-link-alt"></i><span>Banque d'Algérie</span></a>
+        <a href="http://www.fgar.dz" target="_blank" class="inst-link"><i class="fa fa-external-link-alt"></i><span>FGAR <small>(Fonds de Garantie)</small></span></a>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint"><div class="scroll-line"></div></div>
+</section>
+
+<div class="marquee-wrap"><div class="marquee-track" id="mq"></div></div>
+
+<div class="trust-strip"><div class="trust-inner" id="tInner">
+  <div class="trust-badge"><i class="fa fa-shield-alt" style="color:var(--success);font-size:.9rem"></i><span>+12 ans d'expérience</span></div>
+  <div class="trust-badge"><i class="fa fa-certificate" style="color:var(--gold);font-size:.9rem"></i><span>Equipe réactive</span></div>
+  <div class="trust-badge"><i class="fa fa-lock" style="color:var(--trust);font-size:.9rem"></i><span>Confidentialité absolue</span></div>
+  <div class="trust-badge"><i class="fa fa-university" style="color:var(--navy);font-size:.9rem"></i><span>Expertise bancaire DZ</span></div>
+  <div class="trust-badge"><i class="fa fa-check-circle" style="color:var(--success);font-size:.9rem"></i><span>Adapté à votre budget</span></div>
+</div></div>
+
+<section id="services"><div class="sw">
+  <div class="gs-u"><div class="section-tag">Domaines d'Expertise</div><h2 class="hs" style="font-size:clamp(2rem,4vw,3rem);color:var(--navy);margin-bottom:.75rem">Des solutions sur mesure<br>pour votre croissance</h2><p style="color:var(--muted);font-size:.97rem;font-weight:300;line-height:1.7;max-width:560px">Notre cabinet vous offre une expertise pluridisciplinaire, alliant maîtrise du tissu économique algérien et standards internationaux.</p></div>
+  <div class="svc-grid">
+    <div class="svc-card gs-u"><span class="svc-num">01</span><div class="svc-icon"><i class="fa fa-chart-line" style="color:var(--navy);font-size:1.1rem"></i></div><h3 class="svc-h3">Études Technico-Économiques</h3><p class="svc-p">Business plans rigoureux, analyses de faisabilité et montages d'ingénierie financière pour sécuriser vos investissements.</p><ul class="svc-list"><li><i class="fa fa-check-circle"></i> Business plans bancables</li><li><i class="fa fa-check-circle"></i> Analyses de rentabilité</li><li><i class="fa fa-check-circle"></i> Ingénierie financière</li></ul><a href="#contact" class="btn-d">En savoir plus <i class="fa fa-arrow-right" style="color:var(--gold);font-size:.75rem"></i></a></div>
+    <div class="svc-card gs-u"><span class="svc-num">02</span><div class="svc-icon"><i class="fa fa-globe" style="color:var(--navy);font-size:1.1rem"></i></div><h3 class="svc-h3">Commerce International</h3><p class="svc-p">De l'identification des partenaires au dédouanement, orchestration de vos opérations import/export avec expertise.</p><ul class="svc-list"><li><i class="fa fa-check-circle"></i> Accompagnement import/export</li><li><i class="fa fa-check-circle"></i> Sourcing international</li><li><i class="fa fa-check-circle"></i> Gestion logistique</li></ul><a href="#contact" class="btn-d">En savoir plus <i class="fa fa-arrow-right" style="color:var(--gold);font-size:.75rem"></i></a></div>
+    <div class="svc-card gs-u"><span class="svc-num">03</span><div class="svc-icon"><i class="fa fa-balance-scale" style="color:var(--navy);font-size:1.1rem"></i></div><h3 class="svc-h3">Conseil Fiscal &amp; Juridique</h3><p class="svc-p">Sécurisation de votre position fiscale et optimisation de votre charge en assurant une conformité irréprochable.</p><ul class="svc-list"><li><i class="fa fa-check-circle"></i> Optimisation fiscale</li><li><i class="fa fa-check-circle"></i> Conformité réglementaire</li><li><i class="fa fa-check-circle"></i> Dossiers ANDI / ANADE</li></ul><a href="#contact" class="btn-d">En savoir plus <i class="fa fa-arrow-right" style="color:var(--gold);font-size:.75rem"></i></a></div>
+    <div class="svc-card gs-u" onclick="window.location='conformite.html'"><span class="svc-num">04</span><div class="svc-icon"><i class="fa fa-file-invoice" style="color:var(--navy);font-size:1.1rem"></i></div><h3 class="svc-h3">Conformité Factures &amp; Marchés</h3><p class="svc-p">Analyse IA de vos factures — vérification RUU 800 et réglementation algérienne, avec recommandations correctives.</p><ul class="svc-list"><li><i class="fa fa-check-circle"></i> Vérification RUU 800 / CCI</li><li><i class="fa fa-check-circle"></i> Code marchés publics DZ</li><li><i class="fa fa-check-circle"></i> Recommandations IA</li></ul><a href="conformite.html" class="btn-d">Analyser une facture <i class="fa fa-arrow-right" style="color:var(--gold);font-size:.75rem"></i></a></div>
+  </div>
+</div></section>
+
+<section id="process"><div class="sw" style="position:relative;z-index:1">
+  <div class="gs-u" style="text-align:center;max-width:600px;margin:0 auto 4rem"><div class="section-tag center">Notre Approche</div><h2 class="hs" style="font-size:clamp(2rem,4vw,3rem);color:#fff;margin-bottom:.75rem">Une méthodologie<br><em style="color:var(--gold-lt)">rigoureuse &amp; éprouvée</em></h2><p style="color:rgba(255,255,255,.5);font-size:.97rem;font-weight:300;line-height:1.7">Chaque dossier suit un processus structuré de quatre phases pour garantir des résultats mesurables.</p></div>
+  <div class="proc-grid">
+    <div class="proc-card gs-u"><div class="proc-num">01</div><div class="proc-ico"><i class="fa fa-search" style="color:var(--gold);font-size:.9rem"></i></div><h4 class="proc-h4">Diagnostic</h4><p class="proc-p">Collecte des données, identification du secteur cible et cadrage des hypothèses avec le porteur de projet.</p></div>
+    <div class="proc-card gs-u"><div class="proc-num">02</div><div class="proc-ico"><i class="fa fa-chart-bar" style="color:var(--gold);font-size:.9rem"></i></div><h4 class="proc-h4">Analyse</h4><p class="proc-p">Étude de marché, faisabilité et modélisation financière (VAN, TRI) avec analyse de sensibilité complète.</p></div>
+    <div class="proc-card gs-u"><div class="proc-num">03</div><div class="proc-ico"><i class="fa fa-lightbulb" style="color:var(--gold);font-size:.9rem"></i></div><h4 class="proc-h4">Stratégie</h4><p class="proc-p">Rédaction du dossier bancable, structuration du financement et choix du montage optimal (FGAR, leasing).</p></div>
+    <div class="proc-card gs-u"><div class="proc-num">04</div><div class="proc-ico"><i class="fa fa-rocket" style="color:var(--gold);font-size:.9rem"></i></div><h4 class="proc-h4">Déploiement</h4><p class="proc-p">Accompagnement bancaire, négociation des conditions et suivi jusqu'au déblocage des fonds.</p></div>
+  </div>
+</div></section>
+
+<div class="stats-band"><div class="sw"><div class="stats-grid">
+  <div class="stat-item gs-u"><div class="stat-number"><span class="counter" data-target="12">0</span></div><div class="stat-desc">ans d'expérience professionnelle</div></div>
+  <div class="stat-item gs-u"><div class="stat-number"><span class="counter" data-target="5">0</span></div><div class="stat-desc">Domaines d'expertise</div></div>
+  <div class="stat-item gs-u"><div class="stat-number"><span class="counter" data-target="5">0</span></div><div class="stat-desc">Experts dédiés</div></div>
+  <div class="stat-item gs-u"><div class="stat-number">98%</div><div class="stat-desc">Respect des délais</div></div>
+</div></div></div>
+
+<section id="about"><div class="sw" style="position:relative;z-index:1"><div class="why-grid">
+  <div class="gs-l">
+    <div class="section-tag">Pourquoi Nous Choisir</div>
+    <h2 class="hs" style="font-size:clamp(2rem,4vw,3.2rem);color:#fff;margin-bottom:1.5rem">L'excellence comme<br><em style="color:var(--gold-lt)">standard absolu</em></h2>
+    <p style="color:rgba(255,255,255,.55);font-size:.97rem;font-weight:300;line-height:1.7;max-width:440px;margin-bottom:2rem">Notre cabinet allie une connaissance intime du marché algérien à des méthodes d'analyse éprouvées à l'international.</p>
+    <div class="gold-line"></div>
+    <blockquote style="margin-top:2rem;padding-left:1.5rem;border-left:2px solid rgba(202,138,4,.35)">
+      <p class="hs" style="color:rgba(255,255,255,.78);font-style:italic;font-size:1.2rem;line-height:1.5">« Nous ne livrons pas simplement des rapports. Nous forgeons des décisions éclairées. »</p>
+      <footer style="margin-top:.75rem;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);font-weight:500">— L'Équipe Dirigeante, C&amp;S DZ</footer>
+    </blockquote>
+  </div>
+  <div>
+    <div class="pillar gs-r"><div class="pillar-ico"><i class="fa fa-microscope" style="color:var(--gold);font-size:.9rem"></i></div><div><h4 style="font-family:'Jost',sans-serif;font-weight:500;font-size:.97rem;color:#fff;margin-bottom:.4rem">Rigueur Analytique</h4><p style="font-size:.85rem;color:rgba(255,255,255,.48);font-weight:300;line-height:1.65">Chaque dossier est traité avec une méthodologie structurée et une objectivité totale.</p></div></div>
+    <div class="pillar gs-r"><div class="pillar-ico"><i class="fa fa-university" style="color:var(--gold);font-size:.9rem"></i></div><div><h4 style="font-family:'Jost',sans-serif;font-weight:500;font-size:.97rem;color:#fff;margin-bottom:.4rem">Expertise Financière</h4><p style="font-size:.85rem;color:rgba(255,255,255,.48);font-weight:300;line-height:1.65">Connaissance approfondie des exigences bancaires algériennes pour vos financements.</p></div></div>
+    <div class="pillar gs-r"><div class="pillar-ico"><i class="fa fa-shield-alt" style="color:var(--gold);font-size:.9rem"></i></div><div><h4 style="font-family:'Jost',sans-serif;font-weight:500;font-size:.97rem;color:#fff;margin-bottom:.4rem">Confidentialité Absolue</h4><p style="font-size:.85rem;color:rgba(255,255,255,.48);font-weight:300;line-height:1.65">Chaque mission est traitée avec la plus stricte confidentialité. Vos données restent protégées.</p></div></div>
+    <div class="pillar gs-r"><div class="pillar-ico"><i class="fa fa-handshake" style="color:var(--gold);font-size:.9rem"></i></div><div><h4 style="font-family:'Jost',sans-serif;font-weight:500;font-size:.97rem;color:#fff;margin-bottom:.4rem">Accompagnement Continu</h4><p style="font-size:.85rem;color:rgba(255,255,255,.48);font-weight:300;line-height:1.65">Notre suivi se prolonge bien au-delà de la remise du rapport, jusqu'à l'atteinte de vos objectifs.</p></div></div>
+  </div>
+</div></div></section>
+
+<section id="faq"><div class="sw"><div class="faq-grid">
+  <div class="gs-l">
+    <div class="section-tag">Questions Fréquentes</div>
+    <h2 class="hs" style="font-size:clamp(2rem,4vw,3rem);color:var(--navy);margin-bottom:1rem">Tout ce que vous devez<br><em style="color:var(--gold)">savoir avant d'agir</em></h2>
+    <p style="color:var(--muted);font-size:.97rem;font-weight:300;line-height:1.7;max-width:380px">Réponses claires sur les opérations bancaires internationales, la fiscalité, les douanes et les financements en Algérie.</p>
+    <div class="gold-line" style="margin-top:2rem"></div>
+    <div style="margin-top:2rem;padding:1.25rem;border-radius:10px;background:rgba(15,23,42,.04);border:1px solid rgba(15,23,42,.08)">
+      <p style="font-size:.85rem;color:var(--slate);font-weight:300;line-height:1.65"><i class="fa fa-info-circle" style="color:var(--gold);margin-right:.5rem"></i>Vous ne trouvez pas la réponse ? Consultez-nous directement.</p>
+      <a href="#contact" class="btn-d" style="margin-top:.75rem">Poser ma question <i class="fa fa-arrow-right" style="color:var(--gold);font-size:.75rem"></i></a>
+    </div>
+  </div>
+  <div class="gs-r">
+    <div class="faq-item"><button class="faq-q" onclick="tFaq(this)"><span>C'est quoi une lettre de crédit ?</span><span class="faq-ico"><i class="fa fa-plus"></i></span></button><div class="faq-ans"><div class="faq-ans-inner">Une lettre de crédit (LC) est un engagement écrit d'une banque de payer un exportateur étranger au nom de l'importateur algérien, à condition que les documents exigés soient conformes. Mode de paiement sécurisé qui protège les deux parties.</div></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="tFaq(this)"><span>C'est quoi une remise documentaire ?</span><span class="faq-ico"><i class="fa fa-plus"></i></span></button><div class="faq-ans"><div class="faq-ans-inner">La remise documentaire consiste à confier à la banque les documents d'expédition contre paiement. L'exportateur garde la propriété des marchandises tant que l'importateur n'a pas payé.</div></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="tFaq(this)"><span>Quels modes de paiement à l'international en Algérie ?</span><span class="faq-ico"><i class="fa fa-plus"></i></span></button><div class="faq-ans"><div class="faq-ans-inner">Lettre de crédit (LC), Remise documentaire, Transfert libre (cas spécifiques), Paiement anticipé (rare et encadré), Crédit fournisseur (paiement différé).</div></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="tFaq(this)"><span>Étapes d'importation en Algérie ?</span><span class="faq-ico"><i class="fa fa-plus"></i></span></button><div class="faq-ans"><div class="faq-ans-inner">1. PPI — dépôt sur la plateforme du ministère du commerce. 2. Dossier bancaire. 3. Documents d'expédition (facture, connaissement, EUR1). 4. Déclaration en douane via e-douane. 5. Paiement des droits et taxes. 6. Levée de la marchandise.</div></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="tFaq(this)"><span>Leviers d'optimisation fiscale en Algérie ?</span><span class="faq-ico"><i class="fa fa-plus"></i></span></button><div class="faq-ans"><div class="faq-ans-inner">Amortissements accélérés, déductions fiscales ANDI pour zones prioritaires, exonérations douanières (EUR1), déduction des charges réelles, dispositifs FGAR.</div></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="tFaq(this)"><span>Les frais bancaires sont-ils négociables ?</span><span class="faq-ico"><i class="fa fa-plus"></i></span></button><div class="faq-ans"><div class="faq-ans-inner">Oui, les frais liés aux opérations internationales (ouverture LC, commissions, transferts) peuvent être partiellement négociés, surtout si vous êtes un client régulier ou si vos volumes sont importants.</div></div></div>
+    <div class="faq-item" style="border-bottom:none"><button class="faq-q" onclick="tFaq(this)"><span>Quelles garanties donner à mon banquier ?</span><span class="faq-ico"><i class="fa fa-plus"></i></span></button><div class="faq-ans"><div class="faq-ans-inner">Garanties réelles (hypothèque, nantissement, gage), Garanties personnelles (caution solidaire, aval), Garanties financières (dépôt de garantie, blocage de fonds).</div></div></div>
+  </div>
+</div></div></section>
+
+<section id="contact"><div class="sw"><div class="contact-grid">
+  <div class="gs-l">
+    <div class="section-tag">Nous Contacter</div>
+    <h2 class="hs" style="font-size:clamp(2rem,4vw,3rem);color:var(--navy);margin-bottom:1rem">Parlons de votre<br>prochain projet</h2>
+    <p style="color:var(--muted);font-size:.97rem;font-weight:300;line-height:1.7;max-width:400px;margin-bottom:2.5rem">Notre équipe est disponible pour étudier votre situation et vous proposer une première consultation confidentielle.</p>
+    <div class="ci-item"><div class="ci-ico"><i class="fa fa-map-marker-alt" style="color:var(--navy);font-size:.85rem"></i></div><div><div style="font-weight:500;font-size:.9rem;color:var(--mid);margin-bottom:.2rem">Adresse</div><div style="font-size:.88rem;color:var(--muted);font-weight:300">07 cité 662 Logt, Ouled Fayet, Alger</div></div></div>
+    <div class="ci-item"><div class="ci-ico"><i class="fa fa-phone" style="color:var(--navy);font-size:.85rem"></i></div><div><div style="font-weight:500;font-size:.9rem;color:var(--mid);margin-bottom:.2rem">Téléphone</div><div style="font-size:.88rem;color:var(--muted);font-weight:300"><a href="tel:+213782903294" style="color:inherit;text-decoration:none">+213 (0) 7 82 90 32 94</a></div></div></div>
+    <div class="ci-item"><div class="ci-ico"><i class="fa fa-clock" style="color:var(--navy);font-size:.85rem"></i></div><div><div style="font-weight:500;font-size:.9rem;color:var(--mid);margin-bottom:.2rem">Disponibilité</div><div style="font-size:.88rem;color:var(--muted);font-weight:300">Dim – Jeu : 08h30 – 17h30</div></div></div>
+  </div>
+  <div class="gs-r">
+    <div class="cfw">
+      <h3 class="hs" style="font-size:1.6rem;color:var(--navy);margin-bottom:1.5rem">Demande de devis</h3>
+      <div id="cForm">
+        <input type="text" class="inp" placeholder="Raison sociale">
+        <div class="inp-row"><input type="text" class="inp" placeholder="Prénom"><input type="text" class="inp" placeholder="Nom"></div>
+        <input type="email" class="inp" placeholder="Email professionnel">
+        <select class="inp" style="appearance:none;cursor:pointer"><option value="">Service souhaité...</option><option>Étude Technico-Économique</option><option>Commerce International</option><option>Conseil Fiscal &amp; Juridique</option><option>Conformité Factures &amp; Marchés</option></select>
+        <textarea class="inp" rows="4" placeholder="Votre message..." style="resize:none"></textarea>
+        <button class="btn-p" style="width:100%;justify-content:center;border-radius:8px" onclick="submitForm()">Envoyer la demande <i class="fa fa-arrow-right" style="font-size:.75rem"></i></button>
+      </div>
+      <div id="cSuccess" style="display:none;text-align:center;padding:3rem 0">
+        <div style="width:64px;height:64px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(5,150,105,.08);border:1px solid rgba(5,150,105,.2);margin:0 auto 1rem"><i class="fa fa-check" style="font-size:1.4rem;color:var(--success)"></i></div>
+        <h4 class="hs" style="font-size:1.5rem;color:var(--navy);margin-bottom:.5rem">Message envoyé !</h4>
+        <p style="color:var(--muted);font-size:.9rem;font-weight:300">Nous vous répondrons dans les 24 heures.</p>
+      </div>
+    </div>
+  </div>
+</div></div></section>
+
+<footer><div class="sw">
+  <div class="ft-grid">
+    <div>
+      <div style="font-family:'Playfair Display',serif;font-weight:600;font-size:1.3rem;color:#fff;margin-bottom:.25rem">Conseil &amp; Stratégie <span style="color:var(--gold)">DZ</span></div>
+      <div class="logo-sub" style="margin-bottom:1.25rem">Cabinet de Conseil</div>
+      <p style="font-size:.78rem;color:rgba(255,255,255,.34);font-weight:300;max-width:200px;line-height:1.65;margin-bottom:1.5rem">Cabinet au service de la croissance des start-up, PME et grandes entreprises algériennes.</p>
+      <div style="display:flex;gap:.75rem">
+        <a href="#" style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);text-decoration:none;transition:all .25s" onmouseover="this.style.borderColor='rgba(202,138,4,.5)';this.style.background='rgba(202,138,4,.1)'" onmouseout="this.style.borderColor='rgba(255,255,255,.09)';this.style.background='rgba(255,255,255,.05)'"><i class="fab fa-linkedin-in" style="color:rgba(255,255,255,.55);font-size:.8rem"></i></a>
+        <a href="#" style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);text-decoration:none;transition:all .25s" onmouseover="this.style.borderColor='rgba(202,138,4,.5)';this.style.background='rgba(202,138,4,.1)'" onmouseout="this.style.borderColor='rgba(255,255,255,.09)';this.style.background='rgba(255,255,255,.05)'"><i class="fab fa-facebook-f" style="color:rgba(255,255,255,.55);font-size:.8rem"></i></a>
+        <a href="#" style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);text-decoration:none;transition:all .25s" onmouseover="this.style.borderColor='rgba(202,138,4,.5)';this.style.background='rgba(202,138,4,.1)'" onmouseout="this.style.borderColor='rgba(255,255,255,.09)';this.style.background='rgba(255,255,255,.05)'"><i class="fab fa-instagram" style="color:rgba(255,255,255,.55);font-size:.8rem"></i></a>
+      </div>
+    </div>
+    <div>
+      <h5 style="font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1.25rem;font-weight:500">Navigation</h5>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:.75rem">
+        <li><a href="#accueil" style="font-size:.78rem;color:rgba(255,255,255,.38);text-decoration:none;transition:color .2s" onmouseover="this.style.color='rgba(255,255,255,.65)'" onmouseout="this.style.color='rgba(255,255,255,.38)'">Accueil</a></li>
+        <li><a href="#services" style="font-size:.78rem;color:rgba(255,255,255,.38);text-decoration:none;transition:color .2s" onmouseover="this.style.color='rgba(255,255,255,.65)'" onmouseout="this.style.color='rgba(255,255,255,.38)'">Nos Services</a></li>
+        <li><a href="#about" style="font-size:.78rem;color:rgba(255,255,255,.38);text-decoration:none;transition:color .2s" onmouseover="this.style.color='rgba(255,255,255,.65)'" onmouseout="this.style.color='rgba(255,255,255,.38)'">À Propos</a></li>
+        <li><a href="#faq" style="font-size:.78rem;color:rgba(255,255,255,.38);text-decoration:none;transition:color .2s" onmouseover="this.style.color='rgba(255,255,255,.65)'" onmouseout="this.style.color='rgba(255,255,255,.38)'">FAQ</a></li>
+        <li><a href="#contact" style="font-size:.78rem;color:rgba(255,255,255,.38);text-decoration:none;transition:color .2s" onmouseover="this.style.color='rgba(255,255,255,.65)'" onmouseout="this.style.color='rgba(255,255,255,.38)'">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5 style="font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1.25rem;font-weight:500">Services</h5>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:.75rem">
+        <li><a href="loi-finance.html" style="font-size:.78rem;color:rgba(255,255,255,.38);text-decoration:none;transition:color .2s" onmouseover="this.style.color='rgba(255,255,255,.65)'" onmouseout="this.style.color='rgba(255,255,255,.38)'">Loi de Finance 2026</a></li>
+        <li><a href="etudes-sectorielles.html" style="font-size:.78rem;color:rgba(255,255,255,.38);text-decoration:none;transition:color .2s" onmouseover="this.style.color='rgba(255,255,255,.65)'" onmouseout="this.style.color='rgba(255,255,255,.38)'">Études Sectorielles</a></li>
+        <li><a href="conformite.html" style="font-size:.78rem;color:rgba(255,255,255,.38);text-decoration:none;transition:color .2s" onmouseover="this.style.color='rgba(255,255,255,.65)'" onmouseout="this.style.color='rgba(255,255,255,.38)'">Conformité IA</a></li>
+        <li><a href="politique-dividendes-cessions.html" style="font-size:.78rem;color:rgba(255,255,255,.38);text-decoration:none;transition:color .2s" onmouseover="this.style.color='rgba(255,255,255,.65)'" onmouseout="this.style.color='rgba(255,255,255,.38)'">Dividendes & Cessions</a></li>
+        <li><a href="#services" style="font-size:.78rem;color:rgba(255,255,255,.38);text-decoration:none;transition:color .2s" onmouseover="this.style.color='rgba(255,255,255,.65)'" onmouseout="this.style.color='rgba(255,255,255,.38)'">Commerce International</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5 style="font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1.25rem;font-weight:500">Veille Réglementaire</h5>
+      <p style="font-size:.78rem;color:rgba(255,255,255,.34);font-weight:300;line-height:1.6;margin-bottom:1rem">Recevez les dernières actualités fiscales et réglementaires algériennes.</p>
+      <div style="display:flex;gap:.5rem"><input type="email" class="ft-inp" placeholder="Votre email"><button style="flex-shrink:0;width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:var(--gold);border:none;border-radius:8px;cursor:pointer;transition:background .2s,transform .2s" onmouseover="this.style.background='var(--gold-lt)';this.style.transform='scale(1.08)'" onmouseout="this.style.background='var(--gold)';this.style.transform='scale(1)'"><i class="fa fa-arrow-right" style="color:var(--dark);font-size:.8rem"></i></button></div>
+      <p style="font-size:.63rem;margin-top:.75rem;color:rgba(255,255,255,.18)">Pas de spam. Désabonnement en un clic.</p>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <p style="font-size:.75rem;color:rgba(255,255,255,.25);font-weight:300">© 2025 Conseil &amp; Stratégie DZ. Tous droits réservés.</p>
+    <div style="display:flex;gap:1.5rem"><a href="#" style="font-size:.75rem;color:rgba(255,255,255,.25);text-decoration:none">Mentions légales</a><a href="#" style="font-size:.75rem;color:rgba(255,255,255,.25);text-decoration:none">Confidentialité</a></div>
+  </div>
+</div></footer>
+
+<a href="https://wa.me/213782903294?text=Bonjour%2C%20je%20souhaite%20un%20conseil" target="_blank" id="wa-btn"><i class="fa-brands fa-whatsapp" style="font-size:1.5rem"></i></a>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+// Marquee
+const mqItems=['Études Technico-Économiques','Commerce International','Conseil Fiscal & Juridique','Conformité IA & Marchés','Loi de Finance 2026','Études Sectorielles Algérie','Optimisation de Trésorerie','Dossiers ANDI / ANADE'];
+const mq=document.getElementById('mq');
+[...mqItems,...mqItems].forEach(t=>{mq.innerHTML+=`<div class="mq-item">${t}<span class="mq-sep"></span></div>`;});
+
+// Preloader
+const tl=gsap.timeline();
+tl.to('.pl-logo',{opacity:1,duration:.6,ease:'power2.out'},.3)
+  .to('.pl-sub',{opacity:1,duration:.6,ease:'power2.out'},.5)
+  .to('#plBar',{width:100,duration:.9,ease:'power2.inOut'},.7)
+  .to('#preloader',{opacity:0,duration:.7,ease:'power2.inOut',onComplete:()=>{
+    document.getElementById('preloader').style.display='none';
+    startAnims();
+  }},'+=.4');
+
+function startAnims(){
+  // Nav
+  gsap.to('#mainNav',{y:0,opacity:1,duration:.8,ease:'power3.out',delay:.1});
+  // Hero sequence
+  gsap.timeline({defaults:{ease:'power3.out'}})
+    .to('#hBadge',{opacity:1,y:0,duration:.7})
+    .to('#hH1',{opacity:1,y:0,duration:.9,ease:'power2.out'},'-=.3')
+    .to('#hP',{opacity:1,y:0,duration:.8},'-=.4')
+    .to('#hBtns',{opacity:1,y:0,duration:.7},'-=.35')
+    .to('#hRight',{opacity:1,x:0,duration:1,ease:'power2.out'},'-=.8')
+    .to('#sc1',{opacity:1,y:0,duration:.55},'-=.3')
+    .to('#sc2',{opacity:1,y:0,duration:.55},'-=.38')
+    .to('#sc3',{opacity:1,y:0,duration:.55},'-=.38');
+  // WhatsApp
+  gsap.to('#wa-btn',{opacity:1,scale:1,duration:.6,ease:'back.out(1.7)',delay:2.2});
+
+  // Trust badges
+  gsap.to('.trust-badge',{
+    scrollTrigger:{trigger:'#tInner',start:'top 85%'},
+    opacity:1,scale:1,stagger:.1,duration:.6,ease:'back.out(1.4)'
+  });
+
+  // Scroll-up elements
+  gsap.utils.toArray('.gs-u').forEach(el=>{
+    gsap.to(el,{scrollTrigger:{trigger:el,start:'top 88%',once:true},opacity:1,y:0,duration:.8,ease:'power3.out'});
+  });
+  // Slide left
+  gsap.utils.toArray('.gs-l').forEach(el=>{
+    gsap.to(el,{scrollTrigger:{trigger:el,start:'top 85%',once:true},opacity:1,x:0,duration:.9,ease:'power3.out'});
+  });
+  // Slide right (staggered)
+  gsap.utils.toArray('.gs-r').forEach((el,i)=>{
+    gsap.to(el,{scrollTrigger:{trigger:el,start:'top 88%',once:true},opacity:1,x:0,duration:.8,delay:i*.08,ease:'power3.out'});
+  });
+
+  // Counters
+  document.querySelectorAll('.counter').forEach(el=>{
+    ScrollTrigger.create({trigger:el,start:'top 85%',once:true,onEnter:()=>{
+      const target=parseInt(el.dataset.target);
+      gsap.to({},{duration:1.8,ease:'power2.out',
+        onUpdate:function(){el.textContent=Math.floor(target*this.progress());},
+        onComplete:()=>{el.textContent=target;}
+      });
+    }});
+  });
+}
+
+// Cursor
+const dot=document.getElementById('curDot'),ring=document.getElementById('curRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  gsap.set(dot,{left:mx,top:my});
+});
+(function animR(){rx+=(mx-rx)*.13;ry+=(my-ry)*.13;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animR);})();
+document.addEventListener('mouseover',e=>{
+  if(e.target.closest('a,button,select,.svc-card,.proc-card,.stat-card,.trust-badge')){
+    gsap.to(dot,{width:14,height:14,duration:.2});
+    gsap.to(ring,{width:52,height:52,borderColor:'rgba(202,138,4,.7)',duration:.25});
+  }else{
+    gsap.to(dot,{width:8,height:8,duration:.2});
+    gsap.to(ring,{width:36,height:36,borderColor:'rgba(202,138,4,.4)',duration:.25});
+  }
+});
+
+// Scroll progress + nav
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  document.getElementById('spb').style.width=(window.scrollY/(h.scrollHeight-h.clientHeight)*100)+'%';
+  document.getElementById('mainNav').classList.toggle('scrolled',window.scrollY>80);
+});
+
+// Mobile menu
+function toggleMenu(){
+  const m=document.getElementById('mobile-menu');
+  const open=m.classList.toggle('open');
+  document.getElementById('burgerIco').className=open?'fa fa-times':'fa fa-bars';
+}
+
+// FAQ
+function tFaq(btn){
+  const item=btn.parentElement,isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(el=>el.classList.remove('open'));
+  if(!isOpen)item.classList.add('open');
+}
+
+async function submitForm(){
+  const f=document.getElementById('cForm'),s=document.getElementById('cSuccess');
+  const btn=f.querySelector('button');
+
+  // Validation
+  const email=f.querySelector('input[type="email"]').value;
+  const nom=f.querySelector('input[placeholder*="Nom"]')?.value || f.querySelector('input[placeholder*="nom"]')?.value;
+  if(!email||!nom){ alert('Merci de remplir les champs obligatoires.'); return; }
+
+  // Loading
+  btn.textContent='Envoi en cours...';
+  btn.disabled=true;
+
+  try{
+    const res=await fetch('https://formspree.io/f/xykbadgk',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({
+        nom: nom,
+        email: email,
+        sujet: f.querySelector('select')?.value,
+        message: f.querySelector('textarea')?.value
+      })
+    });
+
+    if(res.ok){
+      gsap.to(f,{opacity:0,y:-15,duration:.4,onComplete:()=>{
+        f.style.display='none'; s.style.display='block';
+        gsap.from(s,{opacity:0,scale:.9,duration:.5,ease:'back.out(1.5)'});
+      }});
+    } else {
+      alert('Erreur lors de l\'envoi. Contacte-nous via WhatsApp.');
+      btn.textContent='Envoyer'; btn.disabled=false;
+    }
+  } catch(e){
+    alert('Erreur réseau. Contacte-nous via WhatsApp.');
+    btn.textContent='Envoyer'; btn.disabled=false;
+  }
+}
+</script>
+</body>
+</html>

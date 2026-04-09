@@ -1,0 +1,1001 @@
+
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loi de Finance 2026 — Conseil & Stratégie DZ</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        navy: {
+          50: '#eef2ff',
+          100: '#e0e8ff',
+          500: '#3b5bdb',
+          700: '#1e3a8a',
+          800: '#1a3070',
+          900: '#0f1f55',
+          950: '#080f2e',
+        },
+        gold: {
+          300: '#fcd34d',
+          400: '#f8b94a',
+          500: '#c9923b',
+          600: '#a97430',
+        },
+        slate: {
+          400: '#94a3b8',
+          500: '#64748b',
+          600: '#475569',
+          700: '#334155',
+          800: '#1e293b',
+        }
+      },
+      fontFamily: {
+        display: ['"Playfair Display"', 'serif'],
+        body: ['Jost', 'sans-serif'],
+      }
+    }
+  }
+}
+</script>
+<style>
+  :root {
+    --navy: #1e3a8a;
+    --navy-dark: #0f1f55;
+    --navy-deeper: #080f2e;
+    --gold: #c9923b;
+    --gold-light: #f8b94a;
+    --slate: #64748b;
+  }
+
+  * { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: #f8f9fb;
+    color: #1e293b;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  nav {
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    background: rgba(8, 15, 46, 0.92);
+    border-bottom: 1px solid rgba(201, 146, 59, 0.15);
+  }
+
+  .nav-link {
+    font-family: 'Jost', sans-serif;
+    font-weight: 500;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    transition: color 0.3s ease;
+    position: relative;
+    padding-bottom: 2px;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--gold);
+    transition: width 0.3s ease;
+  }
+
+  .nav-link:hover { color: var(--gold-light); }
+  .nav-link:hover::after { width: 100%; }
+
+  .hero-bg {
+    background: linear-gradient(135deg, var(--navy-deeper) 0%, var(--navy) 45%, #1a3a6e 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 70%;
+    height: 140%;
+    background: radial-gradient(ellipse, rgba(201,146,59,0.08) 0%, transparent 70%);
+  }
+
+  .hero-bg::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -5%;
+    width: 50%;
+    height: 80%;
+    background: radial-gradient(ellipse, rgba(30,58,138,0.4) 0%, transparent 70%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,146,59,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,146,59,0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .gold-line {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  }
+
+  .stat-card {
+    border: 1px solid rgba(201,146,59,0.2);
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(10px);
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .stat-card:hover {
+    border-color: rgba(201,146,59,0.5);
+    background: rgba(255,255,255,0.07);
+  }
+
+  .service-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.4s ease, transform 0.4s ease, border-color 0.4s ease;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 0;
+    background: linear-gradient(180deg, var(--gold), var(--gold-light));
+    transition: height 0.4s ease;
+  }
+
+  .service-card:hover {
+    box-shadow: 0 20px 60px rgba(30,58,138,0.1), 0 4px 20px rgba(30,58,138,0.06);
+    transform: translateY(-4px);
+    border-color: rgba(201,146,59,0.3);
+  }
+
+  .service-card:hover::before { height: 100%; }
+
+  .service-icon {
+    width: 52px;
+    height: 52px;
+    background: linear-gradient(135deg, rgba(30,58,138,0.08), rgba(30,58,138,0.12));
+    border: 1px solid rgba(30,58,138,0.15);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s, border-color 0.3s;
+  }
+
+  .service-card:hover .service-icon {
+    background: linear-gradient(135deg, rgba(201,146,59,0.12), rgba(201,146,59,0.2));
+    border-color: rgba(201,146,59,0.35);
+  }
+
+  .why-section {
+    background: linear-gradient(160deg, var(--navy-deeper) 0%, var(--navy-dark) 60%, #1a3a6e 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .why-section::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 40%;
+    height: 100%;
+    background: radial-gradient(ellipse at right center, rgba(201,146,59,0.07), transparent 70%);
+  }
+
+  .pillar-item {
+    border-bottom: 1px solid rgba(201,146,59,0.12);
+    padding-bottom: 1.75rem;
+    margin-bottom: 1.75rem;
+    transition: border-color 0.3s;
+  }
+  .pillar-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .pillar-item:hover { border-color: rgba(201,146,59,0.35); }
+
+  .contact-section { background: #f1f4f9; }
+
+  .input-field {
+    width: 100%;
+    border: 1px solid #cbd5e1;
+    border-radius: 2px;
+    padding: 0.85rem 1rem;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.9rem;
+    color: #1e293b;
+    background: #fff;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    outline: none;
+  }
+
+  .input-field:focus {
+    border-color: var(--navy);
+    box-shadow: 0 0 0 3px rgba(30,58,138,0.08);
+  }
+
+  .input-field::placeholder { color: #94a3b8; }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+    color: #fff;
+    font-family: 'Jost', sans-serif;
+    font-weight: 500;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.9rem 2.5rem;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.3s, transform 0.2s;
+  }
+
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 8px 25px rgba(30,58,138,0.35);
+    transform: translateY(-1px);
+  }
+  .btn-primary:hover::after { transform: scaleX(1); }
+
+  /* Bouton "En savoir plus" dans les cards */
+  .btn-detail {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Jost', sans-serif;
+    font-weight: 500;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--navy);
+    border: 1px solid rgba(30,58,138,0.25);
+    border-radius: 2px;
+    padding: 0.6rem 1.2rem;
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    margin-top: 1.25rem;
+  }
+  .btn-detail:hover {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+  .btn-detail:hover .btn-detail-arrow { color: var(--gold-light); }
+
+  footer {
+    background: var(--navy-deeper);
+    border-top: 1px solid rgba(201,146,59,0.15);
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .animate-fade-up { animation: fadeInUp 0.8s ease forwards; }
+  .animate-fade { animation: fadeIn 1.2s ease forwards; }
+  .delay-1 { animation-delay: 0.15s; opacity: 0; }
+  .delay-2 { animation-delay: 0.3s; opacity: 0; }
+  .delay-3 { animation-delay: 0.45s; opacity: 0; }
+  .delay-4 { animation-delay: 0.6s; opacity: 0; }
+
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: 1.25rem;
+    letter-spacing: 0.02em;
+    color: #fff;
+  }
+
+  .logo-sub {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 0.65rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: -2px;
+  }
+
+  .section-tag {
+    font-family: 'Jost', sans-serif;
+    font-weight: 500;
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .section-tag::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .heading-serif {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    line-height: 1.15;
+  }
+
+  #mobile-menu { display: none; }
+  #mobile-menu.open { display: block; }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  select.input-field { appearance: none; cursor: pointer; }
+
+  /* ==============================
+     PAGES DE DÉTAIL (overlay)
+  ============================== */
+  .detail-page {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: #f8f9fb;
+    overflow-y: auto;
+    animation: slideInDetail 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  }
+  .detail-page.active { display: block; }
+
+  @keyframes slideInDetail {
+    from { opacity: 0; transform: translateX(40px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  .detail-hero {
+    background: linear-gradient(135deg, var(--navy-deeper) 0%, var(--navy) 55%, #1a3a6e 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 7rem 0 4rem;
+  }
+  .detail-hero .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,146,59,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,146,59,0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .detail-hero::before {
+    content: '';
+    position: absolute;
+    top: -20%; right: -10%;
+    width: 60%; height: 140%;
+    background: radial-gradient(ellipse, rgba(201,146,59,0.07) 0%, transparent 70%);
+  }
+
+  .btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Jost', sans-serif;
+    font-weight: 500;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.65);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 2px;
+    padding: 0.55rem 1.1rem;
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 2rem;
+  }
+  .btn-back:hover {
+    color: var(--gold-light);
+    border-color: rgba(201,146,59,0.5);
+  }
+
+  .detail-feature-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 2px;
+    padding: 1.75rem;
+    position: relative;
+    transition: box-shadow 0.3s, border-color 0.3s, transform 0.3s;
+  }
+  .detail-feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 0;
+    background: linear-gradient(180deg, var(--gold), var(--gold-light));
+    transition: height 0.4s ease;
+  }
+  .detail-feature-card:hover {
+    box-shadow: 0 12px 40px rgba(30,58,138,0.09);
+    border-color: rgba(201,146,59,0.3);
+    transform: translateY(-3px);
+  }
+  .detail-feature-card:hover::before { height: 100%; }
+
+  .detail-step {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    padding-bottom: 2rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid rgba(201,146,59,0.12);
+  }
+  .detail-step:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .step-number {
+    flex-shrink: 0;
+    width: 40px; height: 40px;
+    border-radius: 2px;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--gold-light);
+  }
+
+  .detail-cta {
+    background: linear-gradient(135deg, var(--navy-deeper) 0%, var(--navy) 100%);
+    position: relative; overflow: hidden;
+    padding: 4rem 0;
+  }
+  .detail-cta::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 40%; height: 100%;
+    background: radial-gradient(ellipse at right, rgba(201,146,59,0.09), transparent 70%);
+  }
+
+
+  .hero-inst-link {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    padding: 0.45rem 0.6rem;
+    border-radius: 2px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .hero-inst-link:hover {
+    background: rgba(201,146,59,0.1);
+    color: var(--gold-light);
+  }
+
+  /* FAQ Accordion */
+  .faq-item { border-bottom: 1px solid rgba(201,146,59,0.15); }
+  .faq-question {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 0;
+    font-family: 'Jost', sans-serif;
+    font-weight: 500;
+    font-size: 0.92rem;
+    color: var(--navy);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    gap: 1rem;
+    transition: color 0.2s;
+  }
+  .faq-question:hover { color: var(--gold); }
+  .faq-icon {
+    flex-shrink: 0;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,146,59,0.4);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.3s, background 0.3s;
+    color: var(--gold);
+    font-size: 0.65rem;
+  }
+  .faq-item.open .faq-icon { transform: rotate(45deg); background: rgba(201,146,59,0.15); }
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s;
+  }
+  .faq-item.open .faq-answer { max-height: 600px; padding-bottom: 1.2rem; }
+  .faq-answer-inner {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.88rem;
+    color: #475569;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+  .faq-answer-inner ul { margin-top: 0.6rem; padding-left: 1.2rem; list-style: disc; }
+  .faq-answer-inner ol { margin-top: 0.6rem; padding-left: 1.2rem; }
+  .faq-answer-inner li { margin-bottom: 0.3rem; }
+
+  /* Études Sectorielles page */
+  .etudes-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 2px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.3s, border-color 0.3s, transform 0.3s;
+  }
+  .etudes-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 0;
+    background: linear-gradient(180deg, var(--gold), var(--gold-light));
+    transition: height 0.4s ease;
+  }
+  .etudes-card:hover { box-shadow: 0 12px 40px rgba(30,58,138,0.09); border-color: rgba(201,146,59,0.3); transform: translateY(-3px); }
+  .etudes-card:hover::before { height: 100%; }
+
+  @media (max-width: 768px) {
+    #accueil .grid.lg\\:grid-cols-2 { grid-template-columns: 1fr; }
+    #accueil .grid.lg\\:grid-cols-2 > div:last-child { margin-top: 1.5rem; }
+    .hero-inst-link span { font-size: 0.78rem !important; }
+  }
+
+    .logo-text { font-size: 1rem; }
+    .logo-sub { font-size: 0.58rem; letter-spacing: 0.18em; }
+
+    #accueil { padding-top: 88px; padding-bottom: 3.5rem; }
+    #accueil .max-w-3xl { max-width: 100%; }
+    #accueil h1 { font-size: clamp(2.1rem, 9vw, 3.2rem) !important; line-height: 1.08 !important; }
+    #accueil p { font-size: 0.98rem !important; max-width: 100% !important; }
+    #accueil .stat-card { padding: 1rem; }
+    #accueil .stat-card .heading-serif { font-size: 1.6rem !important; }
+    #accueil .stat-card:last-child .heading-serif { font-size: 1.2rem !important; }
+    #accueil .stat-card .text-white\/50 { line-height: 1.35; }
+
+    section#services, section#about, section#contact, section#loi-finance { padding-top: 4rem; padding-bottom: 4rem; }
+    section#services .max-w-2xl, section#about .reveal, section#contact .reveal { margin-bottom: 2rem; }
+
+    .service-card, .detail-feature-card { padding: 1.25rem !important; }
+    .service-card h3 { font-size: 1.2rem !important; }
+    .service-card p { font-size: 0.9rem !important; }
+    .btn-detail { width: 100%; justify-content: center; }
+
+    .why-section { padding-top: 4rem; padding-bottom: 4rem; }
+    .why-section .heading-serif { font-size: clamp(1.9rem, 8vw, 2.7rem) !important; }
+
+    .contact-section { padding-top: 4rem; padding-bottom: 4rem; }
+    .contact-section .max-w-7xl > .grid { gap: 2.5rem; }
+
+    .detail-page .detail-hero { padding: 5.5rem 0 3rem; }
+    .detail-page .max-w-7xl { padding-left: 1rem; padding-right: 1rem; }
+    .detail-page h1, .detail-page h2, .detail-page h3 { line-height: 1.15; }
+    .detail-page .btn-back { margin-bottom: 1.25rem; }
+    .detail-page table { font-size: 0.78rem; }
+    .detail-page .overflow-x-auto { -webkit-overflow-scrolling: touch; }
+
+    footer .grid.md\:grid-cols-3 { gap: 1.5rem; }
+  }
+
+  @media (max-width: 640px) {
+    .btn-primary, .btn-detail { width: 100%; justify-content: center; }
+    .section-tag { font-size: 0.62rem; letter-spacing: 0.18em; }
+    .heading-serif { line-height: 1.08; }
+    .pillar-item { padding-bottom: 1.25rem; margin-bottom: 1.25rem; }
+    .input-field { padding: 0.8rem 0.9rem; }
+    .contact-section h2, .why-section h2 { font-size: clamp(1.8rem, 8vw, 2.4rem) !important; }
+    .hero-bg .absolute.bottom-8 { bottom: 1rem; }
+  }
+
+
+  @keyframes cf-spin { to { transform:rotate(360deg); } }
+
+
+  /* ── PATCH DESIGN index.html ── */
+  :root {
+    --navy: #0F172A !important;
+    --navy-dark: #0A0E1A !important;
+    --navy-deeper: #020617 !important;
+    --gold: #CA8A04 !important;
+    --gold-light: #EAB308 !important;
+  }
+  body { background: #F8FAFC !important; color: #020617 !important; }
+
+  /* Hero dark */
+  .detail-hero, .hero-bg, [class*="detail-hero"] {
+    background: linear-gradient(145deg, #020617 0%, #0F172A 50%, #0D1F3C 100%) !important;
+  }
+
+  /* Cards blanches */
+  .service-card, .detail-feature-card, .etudes-card, .bg-white {
+    background: #fff !important;
+    border-color: rgba(2,6,23,.09) !important;
+    border-radius: 12px !important;
+  }
+  .service-card::before, .detail-feature-card::before, .etudes-card::before {
+    background: linear-gradient(180deg, #CA8A04, #EAB308) !important;
+  }
+  .service-card:hover, .detail-feature-card:hover, .etudes-card:hover {
+    border-color: rgba(202,138,4,.28) !important;
+    box-shadow: 0 20px 60px rgba(2,6,23,.14) !important;
+  }
+
+  /* Titres serif */
+  .heading-serif, h1, h2, h3, h4,
+  [class*="font-display"], [class*="Cormorant"], [class*="Playfair"] {
+    font-family: 'Playfair Display', serif !important;
+  }
+
+  /* Bouton primaire */
+  .btn-primary, [class*="btn-primary"] {
+    background: #CA8A04 !important;
+    color: #0A0E1A !important;
+    border-radius: 8px !important;
+    border: none !important;
+  }
+  .btn-primary:hover { background: #EAB308 !important; box-shadow: 0 8px 28px rgba(202,138,4,.4) !important; }
+
+  /* Bouton secondary */
+  .btn-detail, .btn-back {
+    border-color: rgba(15,23,42,.18) !important;
+    border-radius: 8px !important;
+    color: #0F172A !important;
+  }
+  .btn-detail:hover, .btn-back:hover {
+    background: #0F172A !important;
+    color: #fff !important;
+    border-color: #0F172A !important;
+  }
+
+  /* Gold accents */
+  .text-\[\#c9923b\], .text-\[\#f8b94a\], [style*="color:var(--gold"] { color: #CA8A04 !important; }
+  .bg-\[\#c9923b\], .bg-\[\#0f1f55\] { background: #CA8A04 !important; }
+  .border-\[\#c9923b\] { border-color: rgba(202,138,4,.28) !important; }
+
+  /* Section tags */
+  .section-tag { color: #CA8A04 !important; }
+  .section-tag::before { background: #CA8A04 !important; }
+
+  /* Gold line */
+  .gold-line { background: linear-gradient(90deg, #CA8A04, #EAB308) !important; }
+
+  /* Tables */
+  th { color: #0F172A !important; background: #F8FAFC !important; }
+  thead tr { border-color: rgba(2,6,23,.09) !important; }
+
+  /* Tabs (conformite/dividendes) */
+  .tab-btn.active {
+    background: #CA8A04 !important;
+    color: #0A0E1A !important;
+    border-color: #CA8A04 !important;
+  }
+
+  /* Why/pillar section */
+  .why-section, .process-section, #process {
+    background: linear-gradient(160deg, #020617 0%, #0F172A 60%, #0D1F3C 100%) !important;
+  }
+
+  /* Step numbers */
+  .step-number {
+    background: linear-gradient(135deg, #0F172A, #1E293B) !important;
+    color: #EAB308 !important;
+    border-radius: 8px !important;
+  }
+
+  /* Input fields */
+  .input-field {
+    border-color: rgba(2,6,23,.12) !important;
+    border-radius: 8px !important;
+  }
+  .input-field:focus {
+    border-color: #0F172A !important;
+    box-shadow: 0 0 0 3px rgba(15,23,42,.08) !important;
+  }
+
+  /* CTA dark blocks */
+  .detail-cta, .bg-\[\#0f1f55\], .bg-\[\#080f2e\] {
+    background: linear-gradient(145deg, #020617, #0F172A) !important;
+  }
+
+  /* Pillar icons */
+  .pillar-item > div:first-child,
+  [style*="background:rgba(201,146,59"] {
+    background: rgba(202,138,4,.12) !important;
+    border-color: rgba(202,138,4,.25) !important;
+    border-radius: 10px !important;
+  }
+
+  /* FAQ */
+  .faq-question:hover { color: #CA8A04 !important; }
+  .faq-icon { border-color: rgba(202,138,4,.35) !important; color: #CA8A04 !important; }
+  .faq-item.open .faq-icon { background: rgba(202,138,4,.12) !important; }
+
+  /* Contact section bg */
+  .contact-section { background: #F8FAFC !important; }
+
+  /* Footer */
+  footer { background: #0A0E1A !important; border-top-color: rgba(202,138,4,.12) !important; }
+
+  /* WhatsApp */
+  .fixed.bottom-6.right-6 { box-shadow: 0 8px 28px rgba(37,211,102,.38) !important; }
+
+</style>
+<nav class="fixed top-0 left-0 right-0 z-50" id="mainNav" style="backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);background:rgba(10,14,26,.92);border-bottom:1px solid rgba(202,138,4,.15);transition:background .3s;">
+  <div style="max-width:1280px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:66px;">
+    <a href="index.html" style="text-decoration:none;display:flex;flex-direction:column;line-height:1.15;">
+      <span style="font-family:'Playfair Display',serif;font-weight:600;font-size:1.2rem;color:#fff;letter-spacing:.02em;">Conseil &amp; Stratégie <span style="color:#CA8A04;">DZ</span></span>
+      <small style="font-family:'Jost',sans-serif;font-weight:300;font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:#CA8A04;">Cabinet de Conseil</small>
+    </a>
+    <div class="hidden md:flex items-center gap-7" id="navLinks">
+      <a href="index.html" class="nav-link">Accueil</a>
+      <a href="index.html#services" class="nav-link">Services</a>
+      <a href="loi-finance.html" class="nav-link" id="nl-lf">Loi de Finance</a>
+      <a href="etudes-sectorielles.html" class="nav-link" id="nl-es">Études</a>
+      <a href="conformite.html" class="nav-link" id="nl-cf">Conformité</a>
+      <a href="politique-dividendes-cessions.html" class="nav-link" id="nl-pd">Dividendes &amp; Cessions</a>
+      <a href="index.html#about" class="nav-link">À Propos</a>
+      <a href="index.html#contact" class="nav-link">Contact</a>
+      <a href="index.html#contact" style="background:#CA8A04;color:#0A0E1A;font-family:'Jost',sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;padding:.6rem 1.4rem;border-radius:8px;text-decoration:none;display:inline-flex;align-items:center;">Demande de devis</a>
+    </div>
+    <button onclick="var m=document.getElementById('mobileNav');m.style.display=m.style.display==='flex'?'none':'flex';" class="md:hidden" style="background:none;border:none;color:#fff;font-size:1.2rem;cursor:pointer;padding:.5rem;"><i class="fa fa-bars"></i></button>
+  </div>
+  <div id="mobileNav" style="display:none;flex-direction:column;gap:1.25rem;background:rgba(10,14,26,.98);border-top:1px solid rgba(202,138,4,.12);padding:1.5rem;">
+    <a href="index.html" class="nav-link">Accueil</a>
+    <a href="index.html#services" class="nav-link">Services</a>
+    <a href="loi-finance.html" class="nav-link" id="ml-lf">Loi de Finance</a>
+    <a href="etudes-sectorielles.html" class="nav-link" id="ml-es">Études</a>
+    <a href="conformite.html" class="nav-link" id="ml-cf">Conformité</a>
+    <a href="politique-dividendes-cessions.html" class="nav-link" id="ml-pd">Dividendes &amp; Cessions</a>
+    <a href="index.html#about" class="nav-link">À Propos</a>
+    <a href="index.html#contact" class="nav-link">Contact</a>
+    <a href="index.html#contact" style="background:#CA8A04;color:#0A0E1A;font-family:'Jost',sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;padding:.8rem 1.4rem;border-radius:8px;text-decoration:none;text-align:center;">Demande de devis</a>
+  </div>
+</nav>
+<script>
+// Highlight lien actif
+(function(){
+  var map = {
+    "loi-finance.html": ["nl-lf","ml-lf"],
+    "etudes-sectorielles.html": ["nl-es","ml-es"],
+    "conformite.html": ["nl-cf","ml-cf"],
+    "politique-dividendes-cessions.html": ["nl-pd","ml-pd"]
+  };
+  var page = location.pathname.split("/").pop();
+  var ids = map[page] || [];
+  ids.forEach(function(id){ var el=document.getElementById(id); if(el) el.style.color="#EAB308"; });
+})();
+</script>
+<div style="padding-top:68px;">
+<section id="loi-finance" class="py-24 bg-[#f8f9fb]">
+    <div class="detail-hero">
+      <div class="hero-grid"></div>
+      <div class="max-w-7xl mx-auto px-6 lg:px-10 relative z-10">
+        <a href="index.html" class="btn-back" style="text-decoration:none;"><i class="fa fa-arrow-left"></i> Retour</a>
+        <div class="max-w-3xl">
+          <div class="flex items-center gap-3 mb-5">
+            <span class="w-10 h-[1px] bg-[#c9923b]"></span>
+            <span class="font-['Jost'] text-[0.7rem] uppercase tracking-[0.2em] text-[#c9923b] font-medium">Analyse Spéciale 2026</span>
+          </div>
+          <h1 class="font-['Playfair_Display'] text-4xl md:text-5xl text-white leading-tight mb-6">
+            Décryptage de la <em class="italic text-[#f8b94a]">Loi de Finance 2026</em> : Anticiper pour Réussir
+          </h1>
+          <p class="font-['Jost'] text-white/65 leading-relaxed text-lg font-light">
+            Les nouvelles réformes fiscales et douanières transforment le paysage économique algérien. Notre cabinet a synthétisé pour vous les points de vigilance majeurs.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-16">
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-white border border-slate-200 p-8 relative group transition-all duration-300 hover:shadow-xl hover:shadow-navy-900/5">
+          <div class="absolute top-0 left-0 w-[3px] h-0 bg-gradient-to-b from-[#c9923b] to-[#f8b94a] transition-all duration-500 group-hover:h-full"></div>
+          <div class="text-[#c9923b] mb-6 text-2xl"><i class="fa fa-percent"></i></div>
+          <h3 class="font-['Playfair_Display'] text-xl text-[#1e3a8a] font-semibold mb-4">Réformes Fiscales (IBS/TAP)</h3>
+          <p class="font-['Jost'] text-sm text-slate-500 leading-relaxed mb-6">
+            Ajustement des taux pour les secteurs productifs et nouvelles modalités de télédéclaration obligatoires pour les grandes entreprises.
+          </p>
+          <span class="text-[0.65rem] font-['Jost'] uppercase tracking-widest text-[#c9923b] font-semibold">Impact : Élevé</span>
+        </div>
+
+        <div class="bg-white border border-slate-200 p-8 relative group transition-all duration-300 hover:shadow-xl hover:shadow-navy-900/5">
+          <div class="absolute top-0 left-0 w-[3px] h-0 bg-gradient-to-b from-[#c9923b] to-[#f8b94a] transition-all duration-500 group-hover:h-full"></div>
+          <div class="text-[#c9923b] mb-6 text-2xl"><i class="fa fa-leaf"></i></div>
+          <h3 class="font-['Playfair_Display'] text-xl text-[#1e3a8a] font-semibold mb-4">Économie Verte & Startups</h3>
+          <p class="font-['Jost'] text-sm text-slate-500 leading-relaxed mb-6">
+            Exonérations fiscales prolongées pour les investissements dans le solaire et les entreprises labellisées "Startup" ou "Incubateur".
+          </p>
+          <span class="text-[0.65rem] font-['Jost'] uppercase tracking-widest text-[#c9923b] font-semibold">Impact : Opportunité</span>
+        </div>
+
+        <div class="bg-white border border-slate-200 p-8 relative group transition-all duration-300 hover:shadow-xl hover:shadow-navy-900/5">
+          <div class="absolute top-0 left-0 w-[3px] h-0 bg-gradient-to-b from-[#c9923b] to-[#f8b94a] transition-all duration-500 group-hover:h-full"></div>
+          <div class="text-[#c9923b] mb-6 text-2xl"><i class="fa fa-ship"></i></div>
+          <h3 class="font-['Playfair_Display'] text-xl text-[#1e3a8a] font-semibold mb-4">Import-Export & Devises</h3>
+          <p class="font-['Jost'] text-sm text-slate-500 leading-relaxed mb-6">
+            Nouvelles régulations sur le rapatriement des devises et facilitation des procédures douanières pour l'exportation hors-hydrocarbures.
+          </p>
+          <span class="text-[0.65rem] font-['Jost'] uppercase tracking-widest text-[#c9923b] font-semibold">Impact : Logistique</span>
+        </div>
+      </div>
+
+      <div class="mt-16 bg-[#0f1f55] p-10 relative overflow-hidden group">
+        <div class="absolute inset-0 opacity-10 pointer-events-none bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-[#c9923b] via-transparent to-transparent"></div>
+        <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+          <div class="max-w-xl">
+            <h4 class="font-['Playfair_Display'] text-2xl text-white mb-2">Besoin d'un audit de conformité pour 2026 ?</h4>
+            <p class="font-['Jost'] text-white/60 text-sm font-light leading-relaxed">
+              Ne laissez pas l'incertitude fiscale freiner votre croissance. Nos experts analysent l'impact direct de la nouvelle loi sur votre bilan comptable.
+            </p>
+          </div>
+          <a href="#contact" class="inline-flex items-center justify-center gap-3 bg-[#c9923b] hover:bg-[#f8b94a] text-[#0f1f55] font-['Jost'] font-semibold text-xs uppercase tracking-widest px-8 py-4 transition-all duration-300 w-full md:w-auto">
+            Demander une expertise <i class="fa fa-arrow-right text-[10px]"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-16 bg-white border border-slate-200 p-8 lg:p-10">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="w-10 h-[1px] bg-[#c9923b]"></span>
+          <h3 class="font-['Playfair_Display'] text-3xl text-[#1e3a8a] leading-tight">Tableau de recommandations opérationnelles pour les entreprises</h3>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[1100px] border-collapse text-sm">
+            <thead>
+              <tr class="bg-[#f8f9fb] text-left"> <!--j'ai copié à partir d'ici-->
+                <th class="border border-slate-200 px-4 py-3 font-semibold text-[#1e3a8a]">Impact / Thématique</th>
+<th class="border border-slate-200 px-4 py-3 font-semibold text-[#1e3a8a]">Action recommandée</th>
+<th class="border border-slate-200 px-4 py-3 font-semibold text-[#1e3a8a]">Priorité</th>
+<th class="border border-slate-200 px-4 py-3 font-semibold text-[#1e3a8a]">Référence dans la loi / texte</th>
+<th class="border border-slate-200 px-4 py-3 font-semibold text-[#1e3a8a]">Texte de loi détaillé</th>
+<th class="border border-slate-200 px-4 py-3 font-semibold text-[#1e3a8a]">En quoi cela peut impacter la société</th>
+</tr>
+</thead>
+<tbody class="align-top">
+<tr>
+  <td class="border border-slate-200 px-4 py-3 font-medium text-slate-700">Contribution sécurité sociale au secteur santé</td>
+  <td class="border border-slate-200 px-4 py-3 text-slate-600">Formaliser relations contractuelles avec établissements de santé ; préparer fichiers assurés et conventions</td>
+  <td class="border border-slate-200 px-4 py-3 text-slate-600">Haute</td>
+  <td class="border border-slate-200 px-4 py-3 text-slate-600">Article 4 (mise en œuvre par voie réglementaire)</td>
+  <td class="border border-slate-200 px-4 py-3 text-slate-600">« La contribution des organismes de sécurité sociale aux budgets des secteurs sanitaires… sera réalisée sur la base des informations relatives aux assurés sociaux pris en charge… dans le cadre de relations contractuelles liant la sécurité sociale et le ministère de la santé. »</td>
+  <td class="border border-slate-200 px-4 py-3 text-slate-600">Améliore accès au remboursement pour patients pris en charge ; exige adaptation administrative et flux d’information entre assureur et prestataire</td>
+</tr>
+<tr class="bg-[#fbfcfe]">
+  <td class="border border-slate-200 px-4 py-3 font-medium text-slate-700">Exonérations douanières pour équipements stratégiques</td>
+  <td class="border border-slate-200 px-4 py-3 text-slate-600">Rassembler certificats d’éligibilité, demandes préalables au dédouanement, anticiper délais</td>
+  <td class="border border-slate-200 px-4 py-3 text-slate-600">Haute</td>
+  <td class="border border-slate-200 px-4 py-3 text-slate-600">Dispositions générales de la loi renvoyant aux textes d’application (décrets/arrêtés)</td>
+  <td class="border border-slate-200 px-4 py-3 text-slate-600">La loi prévoit que les modalités de mise en œuvre de ces exonérations seront précisées par voie réglementaire.</td>
+  <td class="border border-slate-200 px-4 py-3 text-slate-600">Réduction du coût d’importation pour investissements ; risque de refus si justificatifs incomplets</td>
+</tr>
+<tr class="bg-[#fbfcfe]">
+  <td class="border border-slate-200 px-4 py-3 font-medium text-slate-700">Régularisations et mesures transitoires (si applicables)</td>
+  <td class="border border-slate-200 px-4 py-3 text-slate-600">Étudier opportunité de régularisation volontaire ; chiffrer coût vs risque contentieux</td>
+  <td class="border border-slate-200 px-4 py-3 text-slate-600">Moyenne‑Haute</td>
+  <td class="border border-slate-200 px-4 py-3 text-slate-600">Dispositions spécifiques prévues dans la loi ou textes d’application (consulter circulaires fiscales)</td>
+  <td class="border border-slate-200 px-4 py-3 text-slate-600">La loi ouvre la possibilité de régularisations volontaires avec modalités fixées par voie réglementaire.</td>
+  <td class="border border-slate-200 px-4 py-3 text-slate-600">Permet d’éteindre risques fiscaux à coût maîtrisé ; impact sur trésorerie mais réduit exposition juridique</td>
+</tr>
+<tr>
+  <td class="border border-slate-200 px-4 py-3 font-medium text-slate-700">Accès aux marchés publics liés aux programmes prioritaires</td>
+  <td class="border border-slate-200 px-4 py-3 text-slate-600">Cibler appels d’offres liés aux programmes sectoriels ; sécuriser garanties et clauses de paiement</td>
+  <td class="border border-slate-200 px-4 py-3 text-slate-600">Haute</td>
+  <td class="border border-slate-200 px-4 py-3 text-slate-600">Répartition AE/CP et programmes ministériels (État B) ; textes d’exécution</td>
+  <td class="border border-slate-200 px-4 py-3 text-slate-600">Les crédits sont répartis par portefeuilles de programmes et dotations ; les modalités de répartition sont fixées par voie réglementaire.</td>
+  <td class="border border-slate-200 px-4 py-3 text-slate-600">Opportunités de chiffre d’affaires importantes ; nécessité de gérer le risque de délai de paiement public</td>
+</tr>
+<tr class="bg-[#fbfcfe]">
+  <td class="border border-slate-200 px-4 py-3 font-medium text-slate-700">Obligations documentaires et contrôles</td>
+  <td class="border border-slate-200 px-4 py-3 text-slate-600">Mettre en place archivage électronique, conformité des pièces justificatives, audit interne régulier</td>
+  <td class="border border-slate-200 px-4 py-3 text-slate-600">Haute</td>
+  <td class="border border-slate-200 px-4 py-3 text-slate-600">Renvois aux modalités d’application et obligations de conservation prévues par la loi et règlements</td>
+  <td class="border border-slate-200 px-4 py-3 text-slate-600">La loi renvoie à des modalités réglementaires pour la mise en œuvre des contributions et exonérations, impliquant obligations documentaires.</td>
+  <td class="border border-slate-200 px-4 py-3 text-slate-600">Réduction du risque de redressement ; coûts administratifs accrus mais meilleure résilience juridique</td>
+</tr>
+<tr>
+  <td class="border border-slate-200 px-4 py-3 font-medium text-slate-700">Mesures sectorielles (énergie renouvelable, agriculture, santé)</td>
+  <td class="border border-slate-200 px-4 py-3 text-slate-600">Préparer dossiers techniques et financiers pour bénéficier d’exonérations ou subventions ; anticiper cahiers des charges</td>
+  <td class="border border-slate-200 px-4 py-3 text-slate-600">Moyenne</td>
+  <td class="border border-slate-200 px-4 py-3 text-slate-600">Dispositions sectorielles et annexes réglementaires à paraître</td>
+  <td class="border border-slate-200 px-4 py-3 text-slate-600">La loi prévoit des mesures spécifiques pour certains secteurs, avec détails à préciser par annexes réglementaires.</td>
+  <td class="border border-slate-200 px-4 py-3 text-slate-600">Baisse du coût d’investissement ; accélération des projets stratégiques si conformité assurée</td>
+</tr>
+</tbody>
+</div>
+</div>
+</div>
+</div>
+<!-- WhatsApp flottant -->
+<a href="https://wa.me/213782903294?text=Bonjour%2C%20je%20souhaite%20un%20conseil%20urgent" target="_blank" rel="noopener noreferrer"
+   class="fixed bottom-6 right-6 z-[10001] w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-2xl hover:scale-105 transition-transform duration-300">
+  <i class="fa-brands fa-whatsapp text-2xl"></i>
+</a>
+<script>
+  function toggleFaq(btn) {
+    const item = btn.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+  function submitForm() {
+    document.getElementById('contact-form').classList.add('hidden');
+    document.getElementById('form-success').classList.remove('hidden');
+  }
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
